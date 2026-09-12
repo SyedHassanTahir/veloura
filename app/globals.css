@@ -77,3 +77,23 @@ button {
 ::-webkit-scrollbar-thumb:hover {
   background: #94a3b8;
 }
+/* * {
+  outline: 1px solid red;
+} */
+ html,
+body {
+  overflow-x: hidden;
+}
+.input {
+  width:100%;
+  border:1px solid #e5e5e5;
+  border-radius:12px;
+  padding:12px 14px;
+  outline:none;
+  background:white;
+  transition:0.2s;
+}
+
+.input:focus{
+  border-color:black;
+}

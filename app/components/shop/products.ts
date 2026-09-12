@@ -1,0 +1,38 @@
+export const products = [
+  {
+    id: 1,
+    name: "Royal Oud Perfume",
+    category: "Perfumes",
+    price: 79,
+    image: "/images/products/perfume.jpg",
+    badge: "New",
+    rating: 5,
+  },
+  {
+    id: 2,
+    name: "Luxury Leather Bag",
+    category: "Fashion",
+    price: 199,
+    image: "/images/products/bag.jpg",
+    badge: "Best Seller",
+    rating: 5,
+  },
+  {
+    id: 3,
+    name: "Diamond Ring",
+    category: "Jewelry",
+    price: 249,
+    image: "/images/products/ring.jpg",
+    badge: "Popular",
+    rating: 4,
+  },
+  {
+    id: 4,
+    name: "Premium Watch",
+    category: "Accessories",
+    price: 299,
+    image: "/images/products/watch.jpg",
+    badge: "Limited",
+    rating: 5,
+  },
+];

@@ -6,7 +6,8 @@ import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
-import { useSession } from "next-auth/react";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 type LoginFormData = {
   email: string;
   password: string;
@@ -15,6 +16,10 @@ type LoginFormData = {
 export default function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
   const router = useRouter();
+  const searchParams = useSearchParams();
+
+const callbackUrl =
+  searchParams.get("callbackUrl") || "/";
   const {
   register,
   handleSubmit,
@@ -37,12 +42,20 @@ const onSubmit = async (data: LoginFormData) => {
 
   toast.success("Login successful!");
 
-  setTimeout(() => {
-    router.push("/");
+  setTimeout(async () => {
+    const session = await fetch("/api/auth/session").then((res) =>
+      res.json()
+    );
+
+    if (session?.user?.role === "ADMIN") {
+      router.push("/admin");
+    } else {
+      router.push(callbackUrl);
+    }
+
     router.refresh();
-  }, 1000);
-};
-  return (
+  }, 800);
+};  return (
     <form
       onSubmit={handleSubmit(onSubmit)}
       className="w-full max-w-md space-y-5 bg-white p-8 rounded-2xl shadow-lg"
@@ -100,11 +113,27 @@ const onSubmit = async (data: LoginFormData) => {
       </div>
 
       <button
-        type="submit"
-        className="w-full bg-black text-white rounded-lg p-3 hover:bg-gray-900 transition"
-      >
-        Sign In
-      </button>
+  type="submit"
+  className="w-full rounded-lg bg-black p-3 text-white transition hover:bg-gray-900"
+>
+  Sign In
+</button>
+
+<div className="flex items-center justify-between text-sm">
+  <Link
+    href="/forgot-password"
+    className="text-[#C8A45D] hover:underline"
+  >
+    Forgot Password?
+  </Link>
+
+  <Link
+    href={`/register?callbackUrl=${encodeURIComponent(callbackUrl)}`}
+    className="font-semibold text-black hover:underline"
+  >
+    Create Account
+  </Link>
+</div>
     </form>
    );
 }

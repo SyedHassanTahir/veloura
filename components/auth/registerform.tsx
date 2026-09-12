@@ -4,8 +4,9 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { FaEye, FaEyeSlash } from "react-icons/fa";
 import { toast } from "sonner";
-import { useRouter } from "next/navigation";
-import { useSession } from "next-auth/react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { signIn } from "next-auth/react";
+
  import Link from "next/link";
 type RegisterFormData = {
   fullName: string;
@@ -16,6 +17,10 @@ type RegisterFormData = {
 export default function RegisterForm() {
   const [showPassword, setShowPassword] = useState(false);
 const router = useRouter();
+const searchParams = useSearchParams();
+
+const callbackUrl =
+  searchParams.get("callbackUrl") || "/checkout";
 const {
   register,
   handleSubmit,
@@ -61,9 +66,25 @@ const onSubmit = async (data: RegisterFormData) => {
 
     toast.success("Account created successfully!");
 
-    setTimeout(() => {
-      router.push("/login");
-    }, 1500);
+const loginResult = await signIn("credentials", {
+  email: cleanedData.email,
+  password: cleanedData.password,
+  redirect: false,
+});
+
+if (loginResult?.error) {
+  toast.error("Account created, but automatic login failed.");
+
+  router.push("/login");
+
+  return;
+}
+
+toast.success("Welcome to Royal Zahra!");
+
+router.push(callbackUrl);
+
+router.refresh();
   } catch (error) {
     console.error(error);
     toast.error("Something went wrong");
