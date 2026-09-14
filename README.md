@@ -1,4 +1,4 @@
-# Veloura
+# Royal Zahra
 
 Modern e-commerce platform built with:
 

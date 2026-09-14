@@ -132,18 +132,18 @@ export const metadata: Metadata = {
 
     icon:[
       {
-        url:"/images/favicon1.png",
+        url:"/icon.png",
         type:"image/png"
       }
     ],
 
 
     shortcut:
-    "/images/favicon1.png",
+    "/icon.png",
 
 
     apple:
-    "/images/favicon1.png",
+    "/icon.png",
 
 
   },

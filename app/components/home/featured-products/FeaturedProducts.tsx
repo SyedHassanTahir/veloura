@@ -148,7 +148,7 @@ py-4
 font-semibold
 transition
 hover:bg-black
-hover:text-white
+hover:!text-white
 "
 
 >
