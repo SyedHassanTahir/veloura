@@ -13,17 +13,22 @@ interface Product {
 
   price:number;
 
+  weight:number;
+
   comparePrice:number | null;
 
   rating:number;
 
   shortDescription:string | null;
 
+  giftType:string;
+
+  occasion:string | null;
 
   category:{
     name:string;
     slug:string;
-  };
+  } | null;
 
 
   images:{
@@ -38,12 +43,17 @@ interface ProductGridProps {
 
   products:Product[];
 
-  selectedCategory:string;
+  selectedGiftType:string;
+
+  selectedOccasion:string;
 
   sortBy:string;
 
   searchQuery?:string;
 
+  loadError?:string;
+
+  loading?:boolean;
 }
 
 
@@ -52,11 +62,14 @@ export default function ProductGrid({
 
   products,
 
-  selectedCategory,
+  selectedGiftType,
+  selectedOccasion,
 
   sortBy,
 
-  searchQuery=""
+  searchQuery="",
+  loadError="",
+  loading=false
 
 }:ProductGridProps){
 
@@ -67,20 +80,16 @@ let filteredProducts=[...products];
 
 
 
-// CATEGORY FILTER
+if(selectedGiftType){
+  filteredProducts = filteredProducts.filter(
+    (product) => product.giftType === selectedGiftType,
+  );
+}
 
-if(selectedCategory !== "All"){
-
-
-filteredProducts = filteredProducts.filter(
-
-(product)=>
-
-product.category.slug === selectedCategory
-
-);
-
-
+if(selectedOccasion){
+  filteredProducts = filteredProducts.filter(
+    (product) => product.occasion === selectedOccasion,
+  );
 }
 
 
@@ -110,16 +119,20 @@ product.slug
 .includes(search)
 
 ||
-
-product.category.name
+(product.category?.name || "")
 .toLowerCase()
 .includes(search)
 
 ||
-
-product.category.slug
+(product.category?.slug || "")
 .toLowerCase()
 .includes(search)
+
+||
+product.giftType.toLowerCase().includes(search)
+
+||
+(product.occasion || "").toLowerCase().includes(search)
 
 );
 
@@ -199,7 +212,16 @@ py-12
 
 {
 
-filteredProducts.length === 0 ?
+loading ? (
+<div role="status" className="py-20 text-center text-sm text-gray-500">
+  Loading gifts…
+</div>
+) : loadError ? (
+<div className="py-20 text-center">
+  <h2 className="text-2xl font-semibold text-gray-800">Gifts are unavailable</h2>
+  <p className="mt-2 text-gray-500">{loadError}</p>
+</div>
+) : filteredProducts.length === 0 ?
 
 
 (
@@ -217,14 +239,14 @@ text-gray-800
 
 >
 
-No products found
+No gifts found
 
 </h2>
 
 
 <p className="mt-2 text-gray-500">
 
-Try selecting another category
+Try adjusting your filters, or check back as new gifts are added.
 
 </p>
 

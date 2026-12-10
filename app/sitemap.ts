@@ -1,33 +1,11 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
+import { siteUrl } from "@/lib/site-url";
 
+export default function sitemap(): MetadataRoute.Sitemap {
+  const paths = ["/", "/shop", "/categories", "/about", "/contact"];
 
-export default function sitemap():MetadataRoute.Sitemap {
-
-
-return [
-
-{
-url:"https://your-domain.com",
-lastModified:new Date(),
-},
-
-{
-url:"https://your-domain.com/shop",
-lastModified:new Date(),
-},
-
-{
-url:"https://your-domain.com/about",
-lastModified:new Date(),
-},
-
-{
-url:"https://your-domain.com/contact",
-lastModified:new Date(),
-},
-
-
-];
-
-
+  return paths.map((path) => ({
+    url: new URL(path, siteUrl).toString(),
+    lastModified: new Date(),
+  }));
 }

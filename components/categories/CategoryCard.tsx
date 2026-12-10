@@ -34,7 +34,7 @@ export default function CategoryCard({
       <div className="relative h-72 overflow-hidden">
 
         <Image
-          src={category.image || "/placeholder-category.png"}
+          src={category.image || "/images/gifts/gift-box-editorial.jpg"}
           alt={category.name}
           fill
           sizes="(max-width:768px) 100vw, 33vw"

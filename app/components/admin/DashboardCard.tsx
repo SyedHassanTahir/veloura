@@ -83,7 +83,7 @@ text-gray-500
 <div
 className="
 rounded-xl
-bg-[#D4AF37]
+bg-[#C8A45D]
 p-4
 text-black
 "

@@ -16,11 +16,9 @@ export default function Mission() {
       </h2>
 
       <p className="mx-auto mt-8 max-w-3xl text-lg leading-8">
-        Our mission is to become one of Pakistan's most trusted online
-        destinations for perfumes, Arabic attars, beauty products,
-        jewelry and fashion accessories by offering exceptional
-        quality, outstanding customer service and a luxurious shopping
-        experience.
+        Our mission is to make thoughtful gifting in Pakistan feel effortless:
+        carefully curated gifts, beautiful presentation, dependable delivery
+        and a personal experience at every step.
       </p>
     </section>
   );

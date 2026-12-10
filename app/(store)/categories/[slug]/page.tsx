@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import ProductCard from "@/app/components/shop/ProductCard";
+import { giftCategories } from "@/lib/gift-marketplace";
 
 interface PageProps {
   params: Promise<{
@@ -13,9 +14,15 @@ export default async function CategoryPage({
 }: PageProps) {
   const { slug } = await params;
 
-  const category = await prisma.category.findUnique({
+  if (!giftCategories.some((giftCategory) => giftCategory.slug === slug)) {
+    notFound();
+  }
+
+  const category = await prisma.category.findFirst({
     where: {
       slug,
+      isActive: true,
+      isDeleted: false,
     },
   });
 
@@ -27,6 +34,7 @@ export default async function CategoryPage({
     where: {
       categoryId: category.id,
       isActive: true,
+      giftType: { not: null },
     },
     include: {
       category: true,
@@ -49,7 +57,7 @@ export default async function CategoryPage({
     >
       <div className="mx-auto max-w-7xl">
 
-        <h1 className="text-5xl font-bold">
+        <h1 className="font-serif text-4xl font-medium text-[#171714] sm:text-5xl">
           {category.name}
         </h1>
 
@@ -73,12 +81,12 @@ export default async function CategoryPage({
               "
             >
               <h2 className="text-3xl font-bold">
-                No Products Yet
+                No Gifts Yet
               </h2>
 
               <p className="mt-4 text-gray-500">
-                Products in this category will appear here once
-                they are added from the Admin Panel.
+                Gifts in this category will appear once they are added and
+                classified in the Admin Panel.
               </p>
             </div>
 

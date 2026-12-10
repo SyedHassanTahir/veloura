@@ -18,8 +18,8 @@ export default function CollectionHero() {
       text-gray-500
       text-lg
       ">
-        Discover Royal Zahra's exclusive collections crafted for elegance,
-        beauty and timeless style.
+        Explore thoughtful gift boxes, beautiful hampers and personal surprises
+        for every special moment.
       </p>
 
     </section>

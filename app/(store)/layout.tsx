@@ -3,6 +3,7 @@ import Footer from "../components/layout/Footer";
 import { StoreProvider } from "../context/StoreContext";
 import AdminRedirect from "../components/AdminRedirect";
 import { auth } from "@/auth";
+import PageTransition from "@/app/components/motion/PageTransition";
 
 export default async function StoreLayout({
   children,
@@ -29,7 +30,7 @@ export default async function StoreLayout({
       <Navbar />
 
       <main className="min-h-screen">
-        {children}
+        <PageTransition>{children}</PageTransition>
       </main>
 
       <Footer />

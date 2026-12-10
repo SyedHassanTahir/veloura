@@ -13,6 +13,8 @@ slug:string;
 
 price:number;
 
+weight:number;
+
 comparePrice:number | null;
 
 rating:number;
@@ -21,6 +23,8 @@ rating:number;
 category:{
 name:string;
 } | null;
+
+giftType:string | null;
 
 
 
@@ -50,7 +54,7 @@ products,
 
 return (
 
-<section className="bg-white py-16">
+<section className="bg-white py-16 sm:py-20">
 
 
 <div className="mx-auto max-w-7xl px-6">
@@ -60,26 +64,25 @@ return (
 <div className="text-center">
 
 
-<p className="text-sm font-semibold uppercase tracking-[0.35em] text-gray-500">
+<p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#8c7950] sm:text-sm">
 
-FEATURED COLLECTION
+THE ROYAL ZAHRA GIFT EDIT
 
 </p>
 
 
 
-<h2 className="mt-4 text-5xl font-bold text-gray-900">
+<h2 className="mt-4 font-serif text-3xl font-medium text-[#111111] sm:text-4xl">
 
-Luxury Essentials
+Gifts worth remembering
 
 </h2>
 
 
 
-<p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-gray-500">
+<p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-[#70695c]">
 
-Discover our handpicked premium products crafted
-for those who appreciate elegance and timeless style.
+Carefully chosen pieces, ready to make someone feel truly special.
 
 </p>
 
@@ -95,32 +98,24 @@ for those who appreciate elegance and timeless style.
 
 {
 
-products.map((product)=>(
+products.length > 0 ? products.map((product)=>(
 
 
 <ProductCard
 
 key={product.id}
 
-product={{
-
-...product,
-
-
-category:{
-
-name:
-product.category?.name || "Luxury"
-
-}
-
-}}
+product={product}
 
 
 />
 
 
-))
+)) : (
+<p className="col-span-full py-10 text-center text-sm text-[#70695c]">
+  Our gift edit is being prepared. Please check back soon.
+</p>
+)
 
 }
 
@@ -153,7 +148,7 @@ hover:!text-white
 
 >
 
-View All Collection
+Explore all gifts
 
 </Link>
 

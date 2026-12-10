@@ -10,13 +10,20 @@ interface Product {
   name: string;
   slug: string;
   price: number;
+  weight: number;
   comparePrice: number | null;
   rating: number;
   shortDescription: string | null;
+  giftType: string | null;
+  giftWrapAvailable?: boolean;
+  giftWrapPrice?: number;
+  giftPackaging?: string | null;
+  isTrending?: boolean;
+  isBestSeller?: boolean;
 
   category: {
     name: string;
-  };
+  } | null;
 
   images: {
     imageUrl: string;
@@ -39,13 +46,17 @@ export default function ProductCard({
   const image =
     product.images.length > 0
       ? product.images[0].imageUrl
-      : "/images/no-image.png";
+      : "/images/gifts/gift-box-editorial.jpg";
 
   const badge =
     product.comparePrice &&
     product.comparePrice > product.price
       ? "Sale"
-      : "";
+      : product.isBestSeller
+        ? "Bestseller"
+        : product.isTrending
+          ? "Trending"
+          : "";
 
   const handleWishlist = (
     e: React.MouseEvent<HTMLButtonElement>
@@ -66,8 +77,12 @@ export default function ProductCard({
       id: product.id,
       name: product.name,
       price: product.price,
+      weight: product.weight,
       image,
       quantity: 1,
+      giftWrapAvailable: product.giftWrapAvailable,
+      giftWrapPrice: product.giftWrapPrice,
+      giftPackaging: product.giftPackaging,
     });
   };
 
@@ -100,7 +115,7 @@ export default function ProductCard({
           />
 
           {badge && (
-            <span className="absolute left-4 top-4 rounded-full bg-[#C8A45D] px-3 py-1 text-xs font-semibold text-white">
+            <span className="absolute left-4 top-4 rounded-full bg-[#C8A45D] px-3 py-1 text-xs font-semibold text-[#171510]">
               {badge}
             </span>
           )}
@@ -111,13 +126,13 @@ export default function ProductCard({
       <div className="flex flex-1 flex-col p-5">
 
         <Link href={`/shop/${product.slug}`}>
-          <h3 className="min-h-[56px] text-lg font-semibold text-gray-900 transition hover:text-[#C8A45D]">
+          <h3 className="min-h-[56px] text-lg font-semibold text-gray-900 transition hover:text-[#9b7c2d]">
             {product.name}
           </h3>
         </Link>
 
         <p className="mt-2 text-sm text-gray-500">
-          {product.category.name}
+          {product.giftType || product.category?.name || "Gift"}
         </p>
 
         {/* Rating */}
@@ -137,7 +152,7 @@ export default function ProductCard({
 
         {/* Price */}
         <div className="mt-3 flex items-center gap-2">
-          <p className="text-xl font-bold text-[#C8A45D]">
+          <p className="text-xl font-bold text-[#9b7c2d]">
             PKR {product.price.toLocaleString()}
           </p>
 
@@ -156,7 +171,7 @@ export default function ProductCard({
           <button
             type="button"
             onClick={handleAddToCart}
-            className="flex flex-1 items-center justify-center gap-2 rounded-full bg-black px-5 py-3 text-white transition hover:bg-[#C8A45D]"
+            className="flex flex-1 items-center justify-center gap-2 rounded-full bg-[#171714] px-5 py-3 text-white transition hover:bg-[#C8A45D] hover:text-[#171510]"
           >
             <ShoppingBag size={18} />
             Add to Cart
@@ -172,8 +187,8 @@ export default function ProductCard({
             }
             className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-full border transition ${
               isWishlisted
-                ? "border-[#C8A45D] bg-[#C8A45D] text-white"
-                : "border-gray-300 bg-white text-gray-700 hover:border-[#C8A45D] hover:text-[#C8A45D]"
+                ? "border-[#C8A45D] bg-[#C8A45D] text-[#171510]"
+                : "border-gray-300 bg-white text-gray-700 hover:border-[#C8A45D] hover:text-[#9b7c2d]"
             }`}
           >
             <Heart

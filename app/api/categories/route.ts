@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
+import { giftCategories } from "@/lib/gift-marketplace";
 
 
 export async function GET(){
@@ -14,6 +15,10 @@ where:{
 isActive:true,
 
 isDeleted:false,
+
+slug: {
+  in: giftCategories.map((category) => category.slug),
+},
 
 },
 

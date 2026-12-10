@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { Star } from "lucide-react";
 import { notFound } from "next/navigation";
@@ -26,9 +25,11 @@ export default async function ProductDetailsPage({
 
 const { id: slug } = await params;
 
-const product = await prisma.product.findUnique({
+const product = await prisma.product.findFirst({
   where: {
     slug,
+    isActive: true,
+    giftType: { not: null },
   },
   include: {
     category: true,
@@ -57,7 +58,7 @@ const product = await prisma.product.findUnique({
 
       isActive:true,
 
-      categoryId:product.categoryId,
+      giftType:product.giftType,
 
 
       NOT:{
@@ -101,7 +102,7 @@ const product = await prisma.product.findUnique({
 
         <Link
           href="/"
-          className="transition hover:text-[#C8A45D]"
+          className="transition hover:text-[#9b7c2d]"
         >
           Home
         </Link>
@@ -115,7 +116,7 @@ const product = await prisma.product.findUnique({
 
         <Link
           href="/shop"
-          className="transition hover:text-[#C8A45D]"
+          className="transition hover:text-[#9b7c2d]"
         >
           Shop
         </Link>
@@ -165,7 +166,7 @@ name={product.name}
         {/* Information */}
 
 
-        <div className="flex flex-col">
+        <div className="flex flex-col rounded-3xl border border-[#e7e1d5] bg-white p-6 shadow-sm sm:p-8 lg:sticky lg:top-24">
 
 
 
@@ -174,10 +175,10 @@ name={product.name}
           font-medium
           uppercase
           tracking-[0.2em]
-          text-[#C8A45D]
+          text-[#9b7c2d]
           ">
 
-            {product.category.name}
+            {product.giftType || product.category?.name || "Gift"}
 
           </p>
 
@@ -187,8 +188,9 @@ name={product.name}
 
           <h1 className="
           mt-3
+          font-serif
           text-4xl
-          font-bold
+          font-medium
           text-gray-900
           sm:text-5xl
           ">
@@ -271,7 +273,7 @@ name={product.name}
           mt-8
           text-4xl
           font-bold
-          text-[#C8A45D]
+          text-[#9b7c2d]
           ">
 
 
@@ -321,6 +323,22 @@ name={product.name}
             {product.shortDescription}
 
 
+          </p>
+
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 border-y border-[#eee8dc] py-4 text-sm text-[#625d53]">
+            <span>Weight: {product.weight.toLocaleString()} kg</span>
+            {product.isTrending && <span>Trending</span>}
+            {product.isBestSeller && <span>Best seller</span>}
+            <span>
+              {product.stock > 0
+                ? `${product.stock} available`
+                : "Currently unavailable"}
+            </span>
+          </div>
+
+          <p className="mt-4 text-sm leading-6 text-[#70695c]">
+            Delivery cost is calculated at checkout using your city and the
+            combined weight of your gifts.
           </p>
 
 
@@ -392,8 +410,26 @@ name={product.name}
 
 
 
-
-
+      <section className="mt-16 grid gap-6 border-t border-[#e7e1d5] pt-10 md:grid-cols-2">
+        <div>
+          <h2 className="text-xl font-semibold text-[#171714]">Delivery information</h2>
+          <p className="mt-3 leading-7 text-[#625d53]">
+            Shipping is calculated automatically at checkout using your city
+            and the combined weight of your gifts.
+          </p>
+        </div>
+        <div id="reviews">
+          <h2 className="text-xl font-semibold text-[#171714]">Customer reviews</h2>
+          <div className="mt-3 flex items-center gap-2 text-sm text-[#70695c]">
+            <Star size={16} className="fill-[#C8A45D] text-[#C8A45D]" />
+            <span>{product.rating.toFixed(1)} customer rating</span>
+          </div>
+          <p className="mt-2 text-sm leading-6 text-[#70695c]">
+            Customer reviews are coming soon. We welcome feedback after every
+            order.
+          </p>
+        </div>
+      </section>
 
 
 

@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { Upload, X } from "lucide-react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
+import { giftOccasions, giftTypes } from "@/lib/gift-marketplace";
 
 
 type Category = {
@@ -18,13 +20,21 @@ type Product = {
   name: string;
   slug: string;
   categoryId: string | null;
+  giftType: string | null;
+  occasion: string | null;
   price: number;
+  weight: number;
   comparePrice: number | null;
   stock: number;
   sku: string | null;
   shortDescription: string | null;
   description: string;
   featured: boolean;
+  giftWrapAvailable: boolean;
+  giftWrapPrice: number;
+  giftPackaging: string | null;
+  isTrending: boolean;
+  isBestSeller: boolean;
   isActive: boolean;
 
   images:{
@@ -43,7 +53,13 @@ type ProductFormData = {
 
   categoryId:string | null;
 
+  giftType:string;
+
+  occasion:string;
+
   price:number;
+
+  weight:number;
 
   comparePrice?:number;
 
@@ -56,6 +72,16 @@ type ProductFormData = {
   description:string;
 
   featured:boolean;
+
+  giftWrapAvailable:boolean;
+
+  giftWrapPrice:number;
+
+  giftPackaging?:string;
+
+  isTrending:boolean;
+
+  isBestSeller:boolean;
 
   isActive:boolean;
 
@@ -115,9 +141,14 @@ slug:product?.slug || "",
 
 categoryId: product?.categoryId ?? null,
 
+giftType: product?.giftType ?? "",
+
+occasion: product?.occasion ?? "",
+
 
 price:product?.price || 0,
 
+weight:product?.weight ?? 1,
 
 comparePrice:
 product?.comparePrice || undefined,
@@ -141,6 +172,21 @@ product?.description || "",
 
 featured:
 product?.featured || false,
+
+giftWrapAvailable:
+product?.giftWrapAvailable ?? false,
+
+giftWrapPrice:
+product?.giftWrapPrice ?? 0,
+
+giftPackaging:
+product?.giftPackaging ?? "",
+
+isTrending:
+product?.isTrending ?? false,
+
+isBestSeller:
+product?.isBestSeller ?? false,
 
 
 isActive:
@@ -212,7 +258,13 @@ slug: product.slug,
 
 categoryId: product.categoryId ?? null,
 
+giftType: product.giftType ?? "",
+
+occasion: product.occasion ?? "",
+
 price: product.price,
+
+weight: product.weight,
 
 comparePrice: product.comparePrice ?? undefined,
 
@@ -225,6 +277,16 @@ shortDescription: product.shortDescription ?? "",
 description: product.description,
 
 featured: product.featured,
+
+giftWrapAvailable: product.giftWrapAvailable,
+
+giftWrapPrice: product.giftWrapPrice,
+
+giftPackaging: product.giftPackaging ?? "",
+
+isTrending: product.isTrending,
+
+isBestSeller: product.isBestSeller,
 
 isActive: product.isActive,
 
@@ -308,7 +370,7 @@ file
 
 formData.append(
 "folder",
-"veloura/products"
+"royal-zahra/products"
 );
 
 
@@ -395,6 +457,8 @@ const payload={
 
 ...data,
 
+occasion: data.occasion || null,
+
 images,
 
 price:Number(data.price),
@@ -407,6 +471,8 @@ Number(data.comparePrice)
 null,
 
 stock:Number(data.stock),
+
+weight:Number(data.weight),
 
 };
 
@@ -637,6 +703,58 @@ value={category.id}
 </div>
 
 
+<div>
+
+<label className="mb-2 block font-medium">
+Gift Type
+</label>
+
+<select
+{...register("giftType", { required: true })}
+required
+className="
+w-full
+rounded-xl
+border
+p-3
+"
+>
+<option value="">Select a gift type</option>
+{giftTypes.map((giftType) => (
+  <option key={giftType} value={giftType}>
+    {giftType}
+  </option>
+))}
+</select>
+
+</div>
+
+
+<div>
+
+<label className="mb-2 block font-medium">
+Occasion
+</label>
+
+<select
+{...register("occasion")}
+className="
+w-full
+rounded-xl
+border
+p-3
+"
+>
+<option value="">Any occasion</option>
+{giftOccasions.map((occasion) => (
+  <option key={occasion} value={occasion}>
+    {occasion}
+  </option>
+))}
+</select>
+
+</div>
+
 
 
 
@@ -740,6 +858,45 @@ p-3
 <div>
 
 <label className="mb-2 block font-medium">
+Weight (kg)
+</label>
+
+<input
+
+type="number"
+
+min="0.01"
+
+step="0.01"
+
+{...register("weight",{
+
+valueAsNumber:true,
+
+min:0.01,
+
+required:true,
+
+})}
+
+className="
+w-full
+rounded-xl
+border
+p-3
+"
+
+/>
+
+</div>
+
+
+
+
+
+<div>
+
+<label className="mb-2 block font-medium">
 Stock
 </label>
 
@@ -770,6 +927,44 @@ p-3
 </div>
 
 
+
+<div className="grid gap-6 rounded-2xl border border-[#e7e1d5] bg-[#FAF7F2] p-5 md:grid-cols-2">
+  <div>
+    <label className="mb-2 block font-medium">Gift Packaging</label>
+    <input
+      {...register("giftPackaging")}
+      maxLength={150}
+      placeholder="e.g. Rigid keepsake box with satin ribbon"
+      className="w-full rounded-xl border bg-white p-3"
+    />
+  </div>
+
+  <div>
+    <label className="mb-2 block font-medium">Gift Wrap Fee (PKR)</label>
+    <input
+      type="number"
+      min="0"
+      step="1"
+      {...register("giftWrapPrice", { valueAsNumber: true, min: 0 })}
+      className="w-full rounded-xl border bg-white p-3"
+    />
+  </div>
+
+  <div className="flex flex-wrap gap-x-8 gap-y-3 md:col-span-2">
+    <label className="flex items-center gap-3">
+      <input type="checkbox" {...register("giftWrapAvailable")} />
+      Gift wrapping available
+    </label>
+    <label className="flex items-center gap-3">
+      <input type="checkbox" {...register("isTrending")} />
+      Trending gift
+    </label>
+    <label className="flex items-center gap-3">
+      <input type="checkbox" {...register("isBestSeller")} />
+      Best seller
+    </label>
+  </div>
+</div>
 
 
 
@@ -806,7 +1001,7 @@ border-gray-300
 bg-gray-50
 p-10
 transition
-hover:border-[#D4AF37]
+hover:border-[#C8A45D]
 hover:bg-yellow-50
 "
 
@@ -820,7 +1015,7 @@ size={40}
 className="
 mb-4
 text-gray-400
-group-hover:text-[#D4AF37]
+group-hover:text-[#C8A45D]
 "
 
 />
@@ -932,18 +1127,12 @@ border
 >
 
 
-<img
-
+<Image
 src={image}
-
-alt="product"
-
-className="
-h-32
-w-full
-object-cover
-"
-
+alt="Product image preview"
+fill
+sizes="(max-width: 640px) 50vw, 25vw"
+className="object-cover"
 />
 
 
@@ -1125,7 +1314,7 @@ Active Product
 
 className="
 rounded-xl
-bg-[#D4AF37]
+bg-[#C8A45D]
 px-8
 py-3
 font-semibold

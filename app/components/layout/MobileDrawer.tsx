@@ -1,6 +1,6 @@
 "use client";
 import { useSession, signOut } from "next-auth/react";
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import {
@@ -11,6 +11,7 @@ import {
   ShoppingBag,
   Tag,
   Phone,
+  Gift,
 } from "lucide-react";
 
 type Props = {
@@ -18,15 +19,20 @@ type Props = {
   onClose: () => void;
 };
 
+const subscribeToMount = () => () => {};
+const getClientMount = () => true;
+const getServerMount = () => false;
+
 export default function MobileDrawer({
   open,
   onClose,
 }: Props) {
-  const [mounted, setMounted] = useState(false);
+  const mounted = useSyncExternalStore(
+    subscribeToMount,
+    getClientMount,
+    getServerMount,
+  );
   const { data: session } = useSession();
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   if (!mounted) return null;
 
@@ -34,6 +40,7 @@ export default function MobileDrawer({
     <div
       className={`fixed inset-0 z-[9999] ${open ? "pointer-events-auto" : "pointer-events-none"
         }`}
+      aria-hidden={!open}
     >
       {/* Overlay */}
 
@@ -46,6 +53,11 @@ export default function MobileDrawer({
       {/* Drawer */}
 
       <aside
+        id="mobile-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
+        inert={!open}
         className={`
     absolute
     left-0
@@ -72,6 +84,8 @@ export default function MobileDrawer({
         <div className="relative border-b border-[#E8E1D3] bg-gradient-to-b from-[#FBF9F5] to-white px-6 py-6">
 
           <button
+            type="button"
+            aria-label="Close navigation menu"
             onClick={onClose}
             className="
       absolute
@@ -97,8 +111,8 @@ export default function MobileDrawer({
             <X size={18} />
           </button>
 
-          <p className="text-xs uppercase tracking-[0.45em] text-[#C8A45D]">
-            Luxury Collection
+          <p className="text-xs uppercase tracking-[0.35em] text-[#8c7950]">
+            Gifts for every moment
           </p>
 
           <h2 className="mt-2 text-3xl font-bold tracking-wide text-gray-900">
@@ -106,8 +120,7 @@ export default function MobileDrawer({
           </h2>
 
           <p className="mt-2 text-sm leading-6 text-gray-500">
-            Discover premium fragrances, fashion,
-            accessories & timeless elegance.
+            Thoughtful gift boxes, hampers and personal surprises, beautifully presented.
           </p>
 
         </div>
@@ -135,15 +148,6 @@ export default function MobileDrawer({
           </Link>
 
           <Link
-            href="/collections"
-            onClick={onClose}
-            className="flex items-center gap-3 px-6 py-4 transition hover:bg-gray-100"
-          >
-            <Tag size={20} />
-            Collections
-          </Link>
-
-          <Link
             href="/categories"
             onClick={onClose}
             className="flex items-center gap-3 px-6 py-4 transition hover:bg-gray-100"
@@ -153,11 +157,20 @@ export default function MobileDrawer({
           </Link>
 
           <Link
+            href="/shop?giftType=Customized%20Gifts"
+            onClick={onClose}
+            className="flex items-center gap-3 px-6 py-4 transition hover:bg-gray-100"
+          >
+            <Gift size={20} />
+            Custom Gifts
+          </Link>
+
+          <Link
             href="/about"
             onClick={onClose}
             className="flex items-center gap-3 px-6 py-4 transition hover:bg-gray-100"
           >
-            <User size={20} />
+            <Tag size={20} />
             About
           </Link>
 
@@ -296,7 +309,7 @@ bg-white
 
 
                   <Link
-                    href="/account/profile  "
+                    href="/account/profile"
                     onClick={onClose}
                     className="
 flex

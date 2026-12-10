@@ -27,6 +27,10 @@ export default function MobileMenu() {
   return (
     <>
       <button
+        type="button"
+        aria-label="Open navigation menu"
+        aria-controls="mobile-menu"
+        aria-expanded={open}
         onClick={() => setOpen(true)}
         className="rounded-lg p-2 hover:bg-gray-100"
       >

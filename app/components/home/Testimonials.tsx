@@ -3,92 +3,70 @@ import { Star } from "lucide-react";
 const testimonials = [
   {
     name: "Sarah Khan",
-    role: "Verified Customer",
     rating: 5,
     review:
-      "The quality exceeded my expectations. Every detail, from the packaging to the product itself, reflects true luxury.",
+      "The hamper arrived beautifully presented and made the birthday feel even more special.",
   },
   {
     name: "Ahmed Ali",
-    role: "Verified Customer",
     rating: 5,
     review:
-      "Shopping with Royal Zahra was effortless. Elegant products, premium quality and a seamless experience from start to finish.",
+      "The gift box looked lovely and the delivery was right on time. I will be ordering again.",
   },
   {
     name: "Ayesha Malik",
-    role: "Verified Customer",
-    rating: 4.5,
+    rating: 5,
     review:
-      "Royal Zahra has become my first choice for luxury essentials. Everything feels premium and beautifully crafted.",
+      "I loved being able to choose a personal gift. The packaging and little details were wonderful.",
   },
 ];
 
 export default function Testimonials() {
   return (
-    <section className="bg-white py-24">
-
+    <section className="bg-white py-20 sm:py-24">
       <div className="mx-auto max-w-7xl px-6">
-
         <div className="text-center">
-
-          <p className="text-sm font-semibold uppercase tracking-[0.35em] text-gray-500">
-            TESTIMONIALS
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-[#8c7950] sm:text-sm">
+            KIND WORDS
           </p>
-
-          <h2 className="mt-4 text-4xl font-bold text-gray-900">
-            Loved by Our Customers
+          <h2 className="mt-4 font-serif text-3xl font-medium text-[#111111] sm:text-4xl">
+            Moments worth sharing
           </h2>
-
-          <p className="mx-auto mt-5 max-w-2xl text-lg text-gray-500">
-            Discover why our customers trust Royal Zahra for premium quality,
-            timeless elegance and an exceptional shopping experience.
+          <p className="mx-auto mt-4 max-w-2xl text-base leading-7 text-[#70695c]">
+            A few kind words from people who chose Royal Zahra for their special
+            moments.
           </p>
-
         </div>
 
-        <div className="mt-16 grid gap-8 md:grid-cols-3">
-
+        <div className="mt-12 grid gap-5 md:grid-cols-3">
           {testimonials.map((item) => (
-            <div
+            <article
               key={item.name}
-              className="group rounded-3xl border border-gray-200 bg-[#faf8f6] p-8 transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+              className="group rounded-2xl border border-[#e9e1d2] bg-[#FAF7F2] p-7 transition duration-300 hover:-translate-y-1 hover:shadow-lg sm:p-8"
             >
-              <div className="mb-6 flex">
-
-                {Array.from({ length: 5 }).map((_, index) => (
+              <div
+                className="mb-5 flex"
+                role="img"
+                aria-label={`${item.rating} out of 5 stars`}
+              >
+                {Array.from({ length: item.rating }).map((_, index) => (
                   <Star
                     key={index}
-                    size={18}
-                    className="fill-yellow-400 text-yellow-400"
+                    size={17}
+                    className="fill-[#C8A45D] text-[#C8A45D]"
+                    aria-hidden="true"
                   />
                 ))}
-
               </div>
-
-              <p className="text-lg leading-8 text-gray-600">
+              <p className="text-base leading-7 text-[#514c42]">
                 “{item.review}”
               </p>
-
-              <div className="mt-8">
-
-                <h3 className="text-xl font-semibold text-gray-900">
-                  {item.name}
-                </h3>
-
-                <p className="mt-1 text-gray-500">
-                  {item.role}
-                </p>
-
-              </div>
-
-            </div>
+              <h3 className="mt-7 font-semibold text-[#191814]">{item.name}</h3>
+              <p className="mt-1 text-sm text-[#80796c]">Royal Zahra customer</p>
+            </article>
           ))}
-
         </div>
-
       </div>
-
     </section>
   );
 }

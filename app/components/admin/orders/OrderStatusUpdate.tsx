@@ -125,7 +125,7 @@ disabled={loading}
 
 className="
 rounded-lg
-bg-[#D4AF37]
+bg-[#C8A45D]
 px-5
 py-2
 font-semibold

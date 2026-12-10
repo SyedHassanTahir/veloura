@@ -1,10 +1,10 @@
 export const products = [
   {
     id: 1,
-    name: "Royal Oud",
-    category: "Perfume",
+    name: "The Birthday Keepsake Box",
+    category: "Birthday Gifts",
     price: 5999,
-    image: "/images/products/perfume-1.jpg",
+    image: "/images/gifts/gift-box-editorial.jpg",
     rating: 5,
     isNew: true,
     sale: 15,
@@ -12,10 +12,10 @@ export const products = [
 
   {
     id: 2,
-    name: "Veloura Chronograph",
-    category: "Watch",
+    name: "Golden Hour Gift Hamper",
+    category: "Luxury Hampers",
     price: 12999,
-    image: "/images/products/watch-1.jpg",
+    image: "/images/gifts/chocolate-hamper.jpg",
     rating: 5,
     isNew: true,
     sale: 10,
@@ -23,10 +23,10 @@ export const products = [
 
   {
     id: 3,
-    name: "Luxury Matte Collection",
-    category: "Makeup",
+    name: "A Little Something for Two",
+    category: "Anniversary Gifts",
     price: 3499,
-    image: "/images/products/makeup-1.jpg",
+    image: "/images/gifts/rose-gift-box.jpg",
     rating: 4,
     isNew: false,
     sale: 20,
@@ -34,10 +34,10 @@ export const products = [
 
   {
     id: 4,
-    name: "Rose Gold Ring",
-    category: "Jewelry",
+    name: "The Wedding Day Edit",
+    category: "Wedding Gifts",
     price: 4499,
-    image: "/images/products/ring-1.jpg",
+    image: "/images/gifts/rose-gift-box.jpg",
     rating: 5,
     isNew: true,
     sale: 0,

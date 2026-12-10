@@ -10,8 +10,12 @@ const links = [
     href: "/shop",
   },
   {
-    name: "Collections",
-    href: "/collections",
+    name: "Categories",
+    href: "/categories",
+  },
+  {
+    name: "Custom Gifts",
+    href: "/shop?giftType=Customized%20Gifts",
   },
   {
     name: "About",
@@ -25,12 +29,12 @@ const links = [
 
 export default function NavLinks() {
   return (
-    <nav className="hidden md:flex items-center gap-7">
+    <nav className="hidden items-center gap-4 xl:gap-5 md:flex">
       {links.map((link) => (
         <Link
           key={link.name}
           href={link.href}
-          className="text-[15px] font-medium text-gray-700 transition-all duration-300 hover:text-black"
+          className="whitespace-nowrap text-sm font-medium text-[#38352e] transition-colors duration-300 hover:text-[#9b7c2d]"
         >
           {link.name}
         </Link>

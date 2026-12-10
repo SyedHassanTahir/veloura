@@ -22,7 +22,7 @@ export async function POST(req: NextRequest) {
         .upload_stream(
           {
             folder:
-  data.get("folder")?.toString() || "veloura",
+  data.get("folder")?.toString() || "royal-zahra",
           },
           (error, result) => {
             if (error) reject(error);

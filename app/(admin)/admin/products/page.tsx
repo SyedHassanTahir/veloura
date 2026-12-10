@@ -60,7 +60,7 @@ export default async function ProductsPage() {
           items-center
           gap-2
           rounded-xl
-          bg-[#D4AF37]
+          bg-[#C8A45D]
           px-5
           py-3
           font-semibold
@@ -87,10 +87,10 @@ export default async function ProductsPage() {
       {/* Products Table */}
 
 
-      <div className="overflow-hidden rounded-2xl border bg-white shadow-sm">
+      <div className="overflow-x-auto rounded-2xl border bg-white shadow-sm">
 
 
-        <table className="w-full">
+        <table className="w-full min-w-[980px]">
 
 
           <thead className="bg-gray-100">
@@ -111,6 +111,18 @@ export default async function ProductsPage() {
 
               <th className="px-6 py-4">
                 Category
+              </th>
+
+              <th className="px-6 py-4">
+                Gift Type
+              </th>
+
+              <th className="px-6 py-4">
+                Occasion
+              </th>
+
+              <th className="px-6 py-4">
+                Weight
               </th>
 
 
@@ -152,7 +164,7 @@ export default async function ProductsPage() {
               <tr>
 
                 <td
-                  colSpan={7}
+                  colSpan={10}
                   className="
                   py-20
                   text-center
@@ -246,8 +258,20 @@ export default async function ProductsPage() {
 
                   <td className="px-6 py-4">
 
-                    {product.category.name}
+                    {product.category?.name ?? "—"}
 
+                  </td>
+
+                  <td className="px-6 py-4">
+                    {product.giftType ?? "Unclassified"}
+                  </td>
+
+                  <td className="px-6 py-4">
+                    {product.occasion ?? "—"}
+                  </td>
+
+                  <td className="px-6 py-4">
+                    {product.weight} kg
                   </td>
 
 

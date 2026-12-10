@@ -1,19 +1,24 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-poppins);
+  --font-serif: var(--font-playfair-display);
+}
+
 :root {
-  --background: #f8fafc;
-  --foreground: #0f172a;
+  --background: #faf7f2;
+  --foreground: #111111;
 
-  --primary: #111827;
-  --primary-hover: #1f2937;
+  --primary: #111111;
+  --primary-hover: #292929;
 
-  --secondary: #64748b;
+  --secondary: #6b665d;
 
-  --border: #e2e8f0;
+  --border: #e7e1d5;
 
   --card: #ffffff;
 
-  --accent: #2563eb;
+  --accent: #c8a45d;
 
   --success: #16a34a;
   --danger: #dc2626;
@@ -35,29 +40,27 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family:
-    Inter,
-    ui-sans-serif,
-    system-ui,
-    sans-serif;
+  font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 
   min-height: 100vh;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+@layer base {
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  input,
+  textarea,
+  select,
+  button {
+    font: inherit;
+  }
 }
 
 button {
   cursor: pointer;
-}
-
-input,
-textarea,
-select,
-button {
-  font: inherit;
 }
 
 ::selection {
@@ -70,12 +73,12 @@ button {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #d9cfb8;
   border-radius: 20px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #bda65e;
 }
 /* * {
   outline: 1px solid red;
@@ -96,4 +99,28 @@ body {
 
 .input:focus{
   border-color:black;
+}
+
+@keyframes gift-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.gift-float {
+  animation: gift-float 5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

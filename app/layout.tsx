@@ -1,29 +1,31 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Playfair_Display, Poppins } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "sonner";
 import SessionProviderWrapper from "@/components/providers/session-provider";
+import { siteUrl } from "@/lib/site-url";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const headingFont = Playfair_Display({
+  variable: "--font-playfair-display",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const bodyFont = Poppins({
+  variable: "--font-poppins",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export const metadata: Metadata = {
 
   title: {
-    default: "Royal Zahra | Luxury Fashion & Beauty Store",
+    default: "Royal Zahra | Premium Gifts & Luxury Hampers",
     template: "%s | Royal Zahra",
   },
 
 
   description:
-    "Royal Zahra is Pakistan's premium online store for luxury perfumes, fashion, jewelry, makeup, and accessories.",
+    "Shop premium gift bags, gift boxes, anniversary gifts and customized hampers at Royal Zahra.",
 
   robots:{
  index:true,
@@ -32,12 +34,12 @@ export const metadata: Metadata = {
   keywords:[
     "Royal Zahra",
     "Royal Zahra Pakistan",
-    "online shopping Pakistan",
-    "luxury perfumes Pakistan",
-    "women fashion Pakistan",
-    "jewelry Pakistan",
-    "makeup Pakistan",
-    "beauty products Pakistan",
+    "premium gifts Pakistan",
+    "gift boxes Pakistan",
+    "luxury hampers Pakistan",
+    "birthday gifts Pakistan",
+    "anniversary gifts Pakistan",
+    "customized gifts Pakistan",
   ],
 
 
@@ -53,23 +55,17 @@ export const metadata: Metadata = {
 
   publisher:"Royal Zahra",
 
-
-  metadataBase:
-    new URL(
-      "https://your-domain.com"
-    ),
-
-
+  metadataBase: new URL(siteUrl),
 
   openGraph:{
 
 
     title:
-    "Royal Zahra | Luxury Fashion & Beauty Store",
+    "Royal Zahra | Premium Gifts & Luxury Hampers",
 
 
     description:
-    "Shop premium perfumes, fashion, jewelry, makeup and accessories at Royal Zahra.",
+    "Discover premium gift boxes, hampers and customized gifts for every special moment.",
 
 
     siteName:
@@ -111,11 +107,11 @@ export const metadata: Metadata = {
 
 
     title:
-    "Royal Zahra | Luxury Fashion & Beauty Store",
+    "Royal Zahra | Premium Gifts & Luxury Hampers",
 
 
     description:
-    "Premium perfumes, fashion, jewelry and beauty products in Pakistan.",
+    "Premium gift bags, gift boxes, hampers and customized gifts in Pakistan.",
 
 
     images:[
@@ -158,9 +154,10 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${headingFont.variable} ${bodyFont.variable} h-full antialiased`}
     >
-      <body className="min-h-screen overflow-x-hidden bg-gray-100">
+      <body className="min-h-screen overflow-x-hidden bg-[#FAF7F2] font-sans text-[#111111]">
         <SessionProviderWrapper>
             {children}
         </SessionProviderWrapper> 

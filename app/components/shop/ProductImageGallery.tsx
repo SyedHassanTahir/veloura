@@ -37,16 +37,14 @@ if(!images.length){
 
 return (
 
-<div className="
-flex
-h-[450px]
-items-center
-justify-center
-rounded-3xl
-bg-gray-100
-">
-
-No Image
+<div className="relative h-[360px] overflow-hidden rounded-3xl bg-[#F6F1E7] sm:h-[450px]">
+  <Image
+    src="/images/gifts/gift-box-editorial.jpg"
+    alt={`${name} gift presentation`}
+    fill
+    sizes="(max-width:768px) 100vw,50vw"
+    className="object-cover"
+  />
 
 </div>
 

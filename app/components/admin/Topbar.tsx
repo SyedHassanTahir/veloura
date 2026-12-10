@@ -46,7 +46,7 @@ export default function Topbar({
 
         <div className="flex items-center gap-3">
 
-          <UserCircle2 className="h-10 w-10 text-[#D4AF37]" />
+          <UserCircle2 className="h-10 w-10 text-[#C8A45D]" />
 
           <div>
             <p className="font-semibold">

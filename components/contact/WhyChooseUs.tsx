@@ -15,8 +15,8 @@ const features = [
   },
   {
     icon: FaShieldAlt,
-    title: "100% Original",
-    description: "Authentic perfumes, jewelry and beauty products.",
+    title: "Premium Quality",
+    description: "Thoughtfully chosen gift boxes, hampers and keepsakes.",
   },
   {
     icon: FaLock,
@@ -35,8 +35,8 @@ const features = [
   },
   {
     icon: FaGift,
-    title: "Luxury Packaging",
-    description: "Beautiful packaging for every order.",
+    title: "Personal Touches",
+    description: "Customized gifts with thoughtful details for the recipient.",
   },
 ];
 

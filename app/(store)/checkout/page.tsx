@@ -6,6 +6,10 @@ import { useStore } from "@/app/context/StoreContext";
 import AddressSelector from "@/components/checkout/AddressSelector";
 import { useSession } from "next-auth/react";
 import { useRouter } from "next/navigation";
+import {
+  calculateShippingCost,
+  shippingMethod,
+} from "@/lib/shipping";
 
 
 interface StoreSettings {
@@ -17,7 +21,6 @@ interface StoreSettings {
 
 interface CheckoutForm {
   fullName: string;
-  email: string;
   phone: string;
   address: string;
   city: string;
@@ -42,6 +45,14 @@ interface FormErrors {
   paymentProof: string;
 }
 
+interface CheckoutAddress {
+  fullName: string;
+  phone: string;
+  address: string;
+  city: string;
+  postalCode?: string;
+}
+
 
 
 export default function CheckoutPage() {
@@ -52,6 +63,7 @@ export default function CheckoutPage() {
   const router = useRouter();
 
   const { data: session, status } = useSession();
+  const email = session?.user?.email ?? "";
 
 
 
@@ -65,7 +77,6 @@ export default function CheckoutPage() {
 
   const [form, setForm] = useState<CheckoutForm>({
     fullName: "",
-    email: "",
     phone: "",
     address: "",
     city: "",
@@ -143,8 +154,25 @@ export default function CheckoutPage() {
       total + item.price * item.quantity,
 
     0
-
   );
+  const giftWrapTotal = cart.reduce(
+    (total, item) =>
+      total +
+      (item.giftWrapped ? (item.giftWrapPrice ?? 0) * item.quantity : 0),
+    0
+  );
+
+  const totalWeight = cart.reduce(
+    (weight, item) =>
+      weight + (item.weight ?? 1) * item.quantity,
+    0
+  );
+  const { shippingCost, freeShipping } =
+    calculateShippingCost(form.city, subtotal, totalWeight);
+  const discount = 0;
+  const codFee = 0;
+  const total =
+    subtotal + shippingCost + giftWrapTotal + codFee - discount;
 
 
 
@@ -168,28 +196,6 @@ export default function CheckoutPage() {
 
 
 
-  useEffect(() => {
-
-
-    if (session?.user?.email) {
-
-      setForm((prev) => ({
-
-        ...prev,
-
-        email: session.user.email ?? "",
-
-      }));
-
-    }
-
-
-  }, [session]);
-
-
-
-
-
   function handleChange(
     e: React.ChangeEvent<HTMLInputElement>
   ) {
@@ -201,6 +207,10 @@ export default function CheckoutPage() {
 
       ...prev,
 
+      ...(name === "paymentMethod" && value === "COD"
+        ? { transactionId: "", paymentProof: "" }
+        : {}),
+
       [name]: value,
 
     }));
@@ -209,6 +219,10 @@ export default function CheckoutPage() {
     setErrors((prev) => ({
 
       ...prev,
+
+      ...(name === "paymentMethod" && value === "COD"
+        ? { transactionId: "", paymentProof: "" }
+        : {}),
 
       [name]: "",
 
@@ -220,7 +234,7 @@ export default function CheckoutPage() {
 
 
 
-  function handleAddressSelect(address: any) {
+  function handleAddressSelect(address: CheckoutAddress) {
 
     setForm((prev) => ({
 
@@ -270,7 +284,7 @@ export default function CheckoutPage() {
 
 
 
-    if (!form.email.trim()) {
+    if (!email.trim()) {
 
       newErrors.email = "Email is required";
       valid = false;
@@ -324,20 +338,16 @@ export default function CheckoutPage() {
 
 
 
-    if (!form.transactionId.trim()) {
+    if (form.paymentMethod !== "COD") {
+      if (!form.transactionId.trim()) {
+        newErrors.transactionId = "Transaction ID is required";
+        valid = false;
+      }
 
-      newErrors.transactionId = "Transaction ID is required";
-      valid = false;
-
-    }
-
-
-
-    if (!form.paymentProof) {
-
-      newErrors.paymentProof = "Payment screenshot is required";
-      valid = false;
-
+      if (!form.paymentProof) {
+        newErrors.paymentProof = "Payment screenshot is required";
+        valid = false;
+      }
     }
 
 
@@ -384,7 +394,7 @@ export default function CheckoutPage() {
 
           customerName: form.fullName,
 
-          email: form.email,
+          email,
 
           phone: form.phone,
 
@@ -396,8 +406,10 @@ export default function CheckoutPage() {
 
 
           subtotal,
-
-          total: subtotal,
+          shippingCost,
+          totalWeight,
+          shippingMethod,
+          total,
 
 
           cart,
@@ -405,9 +417,11 @@ export default function CheckoutPage() {
 
           paymentMethod: form.paymentMethod,
 
-          transactionId: form.transactionId,
+          transactionId:
+            form.paymentMethod === "COD" ? "" : form.transactionId,
 
-          paymentProof: form.paymentProof,
+          paymentProof:
+            form.paymentMethod === "COD" ? "" : form.paymentProof,
 
 
         }),
@@ -529,7 +543,9 @@ export default function CheckoutPage() {
 
       bg-[#faf9f7]
 
-      px-6
+      px-4
+
+      sm:px-6
 
       pt-32
 
@@ -639,7 +655,7 @@ export default function CheckoutPage() {
                   name="email"
                   readOnly
                   placeholder="Email Address"
-                  value={form.email}
+                  value={email}
                   className="
                   w-full
                   rounded-xl
@@ -729,6 +745,7 @@ export default function CheckoutPage() {
                     value={form.city}
                     onChange={handleChange}
                     className="
+                    w-full
                     rounded-xl
                     border
                     p-4
@@ -744,6 +761,7 @@ export default function CheckoutPage() {
                     value={form.postalCode}
                     onChange={handleChange}
                     className="
+                    w-full
                     rounded-xl
                     border
                     p-4
@@ -1001,6 +1019,42 @@ Send Payment To:
 
 
 
+<label
+className="
+cursor-pointer
+block
+rounded-xl
+border
+p-4
+"
+>
+
+<div className="flex items-center gap-3">
+
+<input
+type="radio"
+name="paymentMethod"
+value="COD"
+checked={form.paymentMethod === "COD"}
+onChange={handleChange}
+/>
+
+<span className="font-semibold">
+Cash On Delivery
+</span>
+
+</div>
+
+{form.paymentMethod === "COD" && (
+  <p className="mt-3 text-sm text-gray-600">
+    Pay for your order when it arrives.
+  </p>
+)}
+
+</label>
+
+
+
 </div>
               {
                 errors.paymentMethod &&
@@ -1011,6 +1065,7 @@ Send Payment To:
 
 
 
+              {form.paymentMethod !== "COD" && (
               <div
                 className="
                 mt-6
@@ -1037,9 +1092,12 @@ Send Payment To:
 
 
               </div>
+              )}
                             {/* TRANSACTION ID */}
 
 
+              {form.paymentMethod !== "COD" && (
+              <>
               <label
                 className="
                 mt-6
@@ -1178,6 +1236,8 @@ Send Payment To:
 
 
               </div>
+              </>
+              )}
 
 
 
@@ -1189,6 +1249,7 @@ Send Payment To:
 
 
 
+              {form.paymentMethod !== "COD" && (
               <div
 
                 className="
@@ -1262,6 +1323,7 @@ Send Payment To:
 
 
               </div>
+              )}
 
 
 
@@ -1361,10 +1423,16 @@ Send Payment To:
 
 
                       <p className="text-sm text-gray-500">
-
                         Qty: {item.quantity}
-
                       </p>
+                      {item.giftWrapped && (
+                        <p className="text-xs text-[#70695c]">
+                          Gift wrapped
+                          {item.recipientName
+                            ? ` for ${item.recipientName}`
+                            : ""}
+                        </p>
+                      )}
 
 
                     </div>
@@ -1375,7 +1443,12 @@ Send Payment To:
                     <p className="font-semibold">
 
 
-                      PKR {(item.price * item.quantity)
+                      PKR {(
+                        item.price * item.quantity +
+                        (item.giftWrapped
+                          ? (item.giftWrapPrice ?? 0) * item.quantity
+                          : 0)
+                      )
                       .toLocaleString()}
 
 
@@ -1405,51 +1478,50 @@ Send Payment To:
 
             <div className="my-6 border-t"/>
 
+            <div className="space-y-4">
+              <div className="flex justify-between gap-4 text-sm">
+                <span>Subtotal</span>
+                <span className="font-semibold">
+                  PKR {subtotal.toLocaleString()}
+                </span>
+              </div>
 
+              <div className="flex justify-between gap-4 text-sm">
+                <span>Shipping</span>
+                <span className={freeShipping ? "font-semibold text-green-700" : "font-semibold"}>
+                  {freeShipping
+                    ? "Free Shipping"
+                    : `PKR ${shippingCost.toLocaleString()}`}
+                </span>
+              </div>
 
+              <div className="flex justify-between gap-4 text-sm">
+                <span>Gift wrapping</span>
+                <span className="font-semibold">
+                  PKR {giftWrapTotal.toLocaleString()}
+                </span>
+              </div>
 
+              <div className="flex justify-between gap-4 text-sm">
+                <span>Discount</span>
+                <span className="font-semibold">
+                  PKR {discount.toLocaleString()}
+                </span>
+              </div>
 
+              <div className="flex justify-between gap-4 text-sm">
+                <span>COD fee</span>
+                <span className="font-semibold">
+                  PKR {codFee.toLocaleString()}
+                </span>
+              </div>
 
-
-
-            <div
-
-              className="
-              flex
-              justify-between
-              "
-
-            >
-
-
-
-              <span>
-
-                Total
-
-              </span>
-
-
-
-
-
-              <span
-
-                className="
-                text-xl
-                font-bold
-                text-[#C8A45D]
-                "
-
-              >
-
-                PKR {subtotal.toLocaleString()}
-
-
-              </span>
-
-
-
+              <div className="flex justify-between gap-4 border-t border-gray-300 pt-4">
+                <span className="font-semibold">Total</span>
+                <span className="text-xl font-bold text-[#C8A45D]">
+                  PKR {total.toLocaleString()}
+                </span>
+              </div>
             </div>
 
 

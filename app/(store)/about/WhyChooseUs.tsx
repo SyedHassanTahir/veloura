@@ -16,9 +16,9 @@ const features = [
   },
   {
     icon: FaShieldAlt,
-    title: "100% Authentic",
+    title: "Beautifully Presented",
     description:
-      "We provide genuine perfumes, attars, jewelry and beauty products.",
+      "Thoughtful packaging makes the moment of giving feel just as special.",
   },
   {
     icon: FaTruck,
@@ -34,9 +34,9 @@ const features = [
   },
   {
     icon: FaGift,
-    title: "Luxury Experience",
+    title: "Personal Touches",
     description:
-      "Elegant products with premium packaging for every order.",
+      "Choose customized gifts and meaningful details for the person receiving them.",
   },
   {
     icon: FaStar,
@@ -57,7 +57,7 @@ export default function WhyChooseUs() {
         </h2>
 
         <p className="mx-auto mt-4 max-w-2xl text-gray-600">
-          We're dedicated to providing a premium shopping experience
+          We&apos;re dedicated to providing a premium shopping experience
           from the moment you browse until your order reaches your doorstep.
         </p>
 

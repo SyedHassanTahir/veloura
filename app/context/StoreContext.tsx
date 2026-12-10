@@ -13,7 +13,14 @@ export interface CartItem {
   name: string;
   image: string;
   price: number;
+  weight?: number;
   quantity: number;
+  giftWrapAvailable?: boolean;
+  giftWrapPrice?: number;
+  giftPackaging?: string | null;
+  giftWrapped?: boolean;
+  recipientName?: string;
+  recipientMessage?: string;
 }
 
 interface StoreContextType {
@@ -25,6 +32,15 @@ interface StoreContextType {
   updateCartQuantity: (
     id: string,
     quantity: number
+  ) => void;
+  updateCartGiftDetails: (
+    id: string,
+    details: Partial<
+      Pick<
+        CartItem,
+        "giftWrapped" | "recipientName" | "recipientMessage"
+      >
+    >
   ) => void;
 
   toggleWishlist: (id: string) => void;
@@ -40,6 +56,14 @@ const StoreContext =
 
 const CART_STORAGE_KEY = "Royal Zahra-cart";
 const WISHLIST_STORAGE_KEY = "Royal Zahra-wishlist";
+const giftImageReplacements: Record<string, string> = {
+  "/images/gifts/gift-placeholder.svg": "/images/gifts/gift-box-editorial.jpg",
+  "/images/gifts/gift-hamper.jpg": "/images/gifts/chocolate-hamper.jpg",
+  "/images/gifts/anniversary-gift.jpg": "/images/gifts/rose-gift-box.jpg",
+  "/images/gifts/gift-wrapping.jpg": "/images/gifts/rose-gift-box.jpg",
+  "/images/gifts/luxury-boxes.jpg": "/images/gifts/gift-box-editorial.jpg",
+  "/placeholder-product.png": "/images/gifts/gift-box-editorial.jpg",
+};
 
 export function StoreProvider({
   children,
@@ -57,7 +81,13 @@ export function StoreProvider({
       const savedWishlist = localStorage.getItem(WISHLIST_STORAGE_KEY);
 
       if (savedCart) {
-        setCart(JSON.parse(savedCart));
+        const savedItems: CartItem[] = JSON.parse(savedCart);
+        setCart(
+          savedItems.map((item) => ({
+            ...item,
+            image: giftImageReplacements[item.image] ?? item.image,
+          }))
+        );
       }
 
       if (savedWishlist) {
@@ -105,6 +135,15 @@ export function StoreProvider({
           product.id === item.id
             ? {
                 ...product,
+              weight: item.weight ?? product.weight,
+              giftWrapAvailable:
+                item.giftWrapAvailable ?? product.giftWrapAvailable,
+              giftWrapPrice: item.giftWrapPrice ?? product.giftWrapPrice,
+              giftPackaging: item.giftPackaging ?? product.giftPackaging,
+              giftWrapped: item.giftWrapped ?? product.giftWrapped,
+              recipientName: item.recipientName ?? product.recipientName,
+              recipientMessage:
+                item.recipientMessage ?? product.recipientMessage,
                 quantity:
                   product.quantity + item.quantity,
               }
@@ -144,6 +183,27 @@ export function StoreProvider({
     );
   };
 
+  const updateCartGiftDetails = (
+    id: string,
+    details: Partial<
+      Pick<
+        CartItem,
+        "giftWrapped" | "recipientName" | "recipientMessage"
+      >
+    >
+  ) => {
+    setCart((prev) =>
+      prev.map((product) =>
+        product.id === id
+          ? {
+              ...product,
+              ...details,
+            }
+          : product
+      )
+    );
+  };
+
   // Wishlist
   const toggleWishlist = (id: string) => {
     setWishlist((prev) =>
@@ -174,6 +234,7 @@ export function StoreProvider({
         addToCart,
         removeFromCart,
         updateCartQuantity,
+        updateCartGiftDetails,
 
         toggleWishlist,
         clearCart,

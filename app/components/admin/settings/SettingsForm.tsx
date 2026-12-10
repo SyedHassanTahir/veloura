@@ -386,7 +386,7 @@ disabled={loading}
 
 className="
 rounded-xl
-bg-[#D4AF37]
+bg-[#C8A45D]
 px-8
 py-3
 font-semibold

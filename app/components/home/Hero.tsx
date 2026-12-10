@@ -1,132 +1,65 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
-import { Playfair_Display } from "next/font/google";
-
-const playfair = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["700", "800"],
-});
 
 export default function Hero() {
   return (
-    <section className="relative min-h-[90svh] md:h-screen overflow-hidden">
-      {/* Background Image */}
-      {/* Desktop Hero Image */}
-      <Image
-        src="/images/hero/hero-banner2.jpg"
-        alt="Royal Zahra Luxury Hero"
-        fill
-        priority
-        className="hidden md:block object-cover"
-      />
-
-      {/* Mobile Hero Image */}
-      <Image
-        src="/images/hero/hero-mobile1.jpg"
-        alt="Royal Zahra Luxury Hero"
-        fill
-        priority
-        className="block md:hidden object-cover object-center"
-      />
-
-      {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-black/35" />
-
-      {/* Content */}
-      <div className="relative z-10 flex h-full items-start md:items-center pt-24 md:pt-0">
-        <div className="mx-auto w-full max-w-7xl px-6 lg:px-12">
-          <div className="max-w-2xl">
-            {/* Badge */}
-            <div className="mb-10 md:mb-6 inline-flex rounded-full border border-white/40 bg-white/10 px-5 py-3 backdrop-blur-md md:px-6 md:py-2">
-              <span className="text-xs sm:text-sm md:text-xs font-semibold uppercase tracking-[0.30em] text-white">
-                Luxury Meets Everyday Elegance
-              </span>
-            </div>
-
-            {/* Heading */}
-            {/* Heading */}
-            <h1
-              className={`${playfair.className} text-[2.65rem] sm:text-5xl md:text-7xl font-bold leading-tight text-white mb-8 md:mb-0`}
-            >
-              Discover
-              <br />
-              Timeless Luxury
-            </h1>
-
-            {/* Paragraph */}
-            <p className="mt-2 max-w-xl text-lg leading-8 text-gray-200 md:text-lg md:leading-9">
-              Premium perfumes, elegant fashion, beauty essentials and
-              carefully selected accessories curated for your lifestyle.
-            </p>
-
-            {/* Buttons */}
-            <div className="mt-12 md:mt-8 flex flex-col gap-3 md:gap-3   sm:flex-row sm:gap-4">
-              <Link
-                href="/shop"
-                className="rounded-full border-2 border-white bg-white/10 px-8 py-4 text-center text-lg md:text-lg lg:text-lg sm:px-9 sm:py-4 sm:text-lg font-semibold text-white backdrop-blur-md transition duration-300 hover:bg-white hover:text-black"
-              >
-                Shop Now
-              </Link>
-
-              <Link
-                href="/categories"
-                className="rounded-full border-2 border-white bg-white/10 px-8 py-4 text-center text-lg md:text-lg lg:text-lg sm:px-9 sm:py-4 sm:text-lg font-semibold text-white backdrop-blur-md transition duration-300 hover:bg-white hover:text-black"
-              >
-                View Categories
-              </Link>
-            </div>
-          </div>
-        </div>
+    <section className="relative isolate h-[60svh] min-h-[430px] max-h-[590px] overflow-hidden bg-[#FAF7F2] lg:h-[70vh] lg:min-h-[590px] lg:max-h-[760px]">
+      <div className="absolute inset-0 hidden sm:block">
+        <Image
+          src="/images/gifts/hero-gift-edit.jpg"
+          alt="Ivory gift boxes with satin ribbons on a warm neutral background"
+          fill
+          loading="eager"
+          sizes="(max-width: 639px) 1px, 100vw"
+          className="object-cover object-left"
+        />
+        <div className="absolute inset-0 bg-gradient-to-l from-[#FAF7F2] via-[#FAF7F2]/85 to-transparent" />
       </div>
-            {/* Scroll Indicator */}
-      <div
-        className="
-        absolute
-        bottom-5
-        md:bottom-8
-        left-1/2
-        z-20
-        -translate-x-1/2
-        flex
-        flex-col
-        items-center
-        "
-      >
-        <span
-          className="
-          mb-2
-          text-[10px]
-          uppercase
-          tracking-[0.35em]
-          text-white/80
-          "
-        >
-          Scroll
-        </span>
+      <div className="absolute inset-x-0 top-0 h-[40%] sm:hidden">
+        <Image
+          src="/images/gifts/birthday-balloons.jpg"
+          alt="A gift box beneath gold birthday balloons"
+          fill
+          loading="eager"
+          sizes="(min-width: 640px) 1px, 100vw"
+          className="object-cover object-[center_76%]"
+        />
+        <div className="absolute inset-x-0 bottom-0 h-[30%] bg-gradient-to-b from-transparent to-[#FAF7F2]" />
+      </div>
 
-        <div
-          className="
-          flex
-          h-10
-          w-6
-          justify-center
-          rounded-full
-          border
-          border-white/50
-          "
-        >
-          <div
-            className="
-            mt-2
-            h-2.5
-            w-1
-            animate-bounce
-            rounded-full
-            bg-[#D4AF37]
-            "
-          />
+      <div className="relative mx-auto flex h-full max-w-7xl items-end px-5 pb-6 sm:px-8 sm:pb-10 lg:items-center lg:justify-end lg:px-12 lg:py-12">
+        <div className="relative z-10 max-w-2xl rounded-[24px] bg-transparent p-0 shadow-none sm:rounded-[28px] sm:bg-[#FAF7F2]/85 sm:p-7 sm:shadow-sm sm:backdrop-blur-sm lg:bg-transparent lg:p-0 lg:shadow-none lg:backdrop-blur-none">
+          <p className="inline-flex rounded-full border border-[#C8A45D]/50 bg-white/75 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#816827] sm:text-[11px]">
+            Thoughtful gifting, beautifully done
+          </p>
+
+          <h1 className="mt-3 font-serif text-[2.1rem] font-medium leading-[1.12] tracking-tight text-[#111111] sm:mt-5 sm:text-5xl lg:text-[4.2rem]">
+            Beautiful Gifts For Every Special Moment
+          </h1>
+
+          <p className="mt-3 max-w-xl text-sm leading-6 text-[#625d53] sm:mt-5 sm:text-lg sm:leading-8">
+            Premium gift boxes, hampers and customized surprises made with love.
+          </p>
+
+          <div className="mt-4 flex gap-2 sm:mt-7 sm:gap-3">
+            <Link
+              href="/shop"
+              className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full bg-[#C8A45D] px-3 py-2 text-xs font-semibold text-[#171510] transition duration-300 hover:-translate-y-0.5 hover:bg-[#b58f47] hover:shadow-lg focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8f742a] sm:min-h-12 sm:flex-none sm:px-7 sm:py-3 sm:text-sm"
+            >
+              Explore Gifts
+            </Link>
+            <Link
+              href="/shop?giftType=Customized%20Gifts"
+              className="inline-flex min-h-11 flex-1 items-center justify-center rounded-full border border-[#292722]/25 bg-white/70 px-3 py-2 text-xs font-semibold text-[#292722] transition duration-300 hover:border-[#C8A45D] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8f742a] sm:min-h-12 sm:flex-none sm:bg-transparent sm:px-7 sm:py-3 sm:text-sm"
+            >
+              Create Your Gift
+            </Link>
+          </div>
+
+          <div className="mt-7 hidden items-center gap-3 text-sm text-[#726b5d] sm:mt-8 sm:flex">
+            <span className="h-px w-10 bg-[#C8A45D]" />
+            Made memorable, from the first look to the unboxing
+          </div>
         </div>
       </div>
     </section>

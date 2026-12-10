@@ -67,7 +67,7 @@ export default function ReplyMessage({
         border
         p-4
         outline-none
-        focus:border-[#D4AF37]
+        focus:border-[#C8A45D]
         "
       />
 
@@ -76,7 +76,7 @@ export default function ReplyMessage({
         disabled={loading}
         className="
         rounded-xl
-        bg-[#D4AF37]
+        bg-[#C8A45D]
         px-6
         py-3
         font-semibold

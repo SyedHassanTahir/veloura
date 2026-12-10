@@ -205,7 +205,7 @@ value:orders.cancelled
 
             <Bar
               dataKey="sales"
-              fill="#D4AF37"
+              fill="#C8A45D"
               radius={[8, 8, 0, 0]}
             />
 
@@ -242,7 +242,7 @@ value:orders.cancelled
 
             <Bar
               dataKey="value"
-              fill="#D4AF37"
+              fill="#C8A45D"
               radius={[8, 8, 0, 0]}
             />
 

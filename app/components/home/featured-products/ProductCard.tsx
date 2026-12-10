@@ -13,12 +13,19 @@ interface ProductCardProps {
     name: string;
     slug: string;
     price: number;
+    weight: number;
     comparePrice: number | null;
     rating: number;
+    giftType: string | null;
+    giftWrapAvailable?: boolean;
+    giftWrapPrice?: number;
+    giftPackaging?: string | null;
+    isTrending?: boolean;
+    isBestSeller?: boolean;
 
     category: {
       name: string;
-    };
+    } | null;
 
     images: {
       imageUrl: string;
@@ -49,7 +56,7 @@ export default function ProductCard({
   const image =
     product.images.length > 0
       ? product.images[0].imageUrl
-      : "/images/no-image.png";
+        : "/images/gifts/gift-box-editorial.jpg";
 
 
 
@@ -86,10 +93,13 @@ export default function ProductCard({
       name: product.name,
 
       price: product.price,
-
+      weight: product.weight,
       image,
 
       quantity: 1,
+      giftWrapAvailable: product.giftWrapAvailable,
+      giftWrapPrice: product.giftWrapPrice,
+      giftPackaging: product.giftPackaging,
 
     });
 
@@ -153,6 +163,12 @@ export default function ProductCard({
 
           />
 
+          {(product.isBestSeller || product.isTrending) && (
+            <span className="absolute left-4 top-4 rounded-full bg-[#FAF7F2]/95 px-3 py-1 text-xs font-semibold text-[#6e5a29]">
+              {product.isBestSeller ? "Bestseller" : "Trending"}
+            </span>
+          )}
+
 
 
           <button
@@ -177,7 +193,7 @@ export default function ProductCard({
             ${
               isWishlisted
                 ? "bg-[#C8A45D] text-white"
-                : "bg-white text-gray-700 hover:bg-[#C8A45D] hover:text-white"
+                  : "bg-white text-gray-700 hover:bg-[#C8A45D] hover:text-white"
             }
             `}
 
@@ -221,7 +237,7 @@ export default function ProductCard({
           "
         >
 
-          {product.category.name}
+          {product.giftType || product.category?.name || "Gift"}
 
         </p>
 
@@ -237,7 +253,7 @@ export default function ProductCard({
             text-xl
             font-semibold
             text-gray-900
-            hover:text-[#C8A45D]
+            hover:text-[#9b7c2d]
             "
           >
 
@@ -355,7 +371,7 @@ export default function ProductCard({
           justify-center
           gap-2
           rounded-full
-          bg-black
+          bg-[#171714]
           py-3
           font-semibold
           text-white

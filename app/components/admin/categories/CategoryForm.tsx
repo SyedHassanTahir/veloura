@@ -128,7 +128,7 @@ file
 
 formData.append(
 "folder",
-"veloura/categories"
+"royal-zahra/categories"
 );
 
 
@@ -387,7 +387,7 @@ border-gray-300
 bg-gray-50
 p-10
 transition
-hover:border-[#D4AF37]
+hover:border-[#C8A45D]
 hover:bg-yellow-50
 "
 
@@ -402,7 +402,7 @@ size={40}
 className="
 mb-4
 text-gray-400
-group-hover:text-[#D4AF37]
+group-hover:text-[#C8A45D]
 "
 
 />
@@ -589,7 +589,7 @@ p-3
 
 className="
 rounded-xl
-bg-[#D4AF37]
+bg-[#C8A45D]
 px-8
 py-3
 font-semibold

@@ -3,10 +3,12 @@ import crypto from "crypto";
 
 import { prisma } from "@/lib/prisma";
 import { sendEmail } from "@/lib/mail";
+import { siteUrl } from "@/lib/site-url";
 
 export async function POST(req: Request) {
   try {
-    const { email } = await req.json();
+    const body = await req.json();
+    const email = typeof body?.email === "string" ? body.email.trim() : "";
 
     if (!email) {
       return NextResponse.json(
@@ -20,7 +22,7 @@ export async function POST(req: Request) {
       );
     }
 
-    const normalizedEmail = email.trim().toLowerCase();
+    const normalizedEmail = email.toLowerCase();
 
     const user = await prisma.user.findUnique({
       where: {
@@ -59,8 +61,7 @@ export async function POST(req: Request) {
       },
     });
 
-    const resetLink =
-      `${process.env.NEXTAUTH_URL}/reset-password/${token}`;
+    const resetLink = new URL(`/reset-password/${token}`, siteUrl).toString();
 
     await sendEmail({
       to: normalizedEmail,
@@ -86,15 +87,15 @@ export async function POST(req: Request) {
 
     return NextResponse.json({
       success: true,
-      message: "Password reset email sent.",
+      message: "If an account exists, a password reset link has been sent.",
     });
   } catch (error) {
-    console.error(error);
+    console.error("Password reset request failed:", error);
 
     return NextResponse.json(
       {
         success: false,
-        message: "Internal server error.",
+        message: "Unable to process your request right now. Please try again later.",
       },
       {
         status: 500,

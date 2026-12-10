@@ -48,7 +48,7 @@ export default async function CategoriesPage() {
           items-center
           gap-2
           rounded-xl
-          bg-[#D4AF37]
+          bg-[#C8A45D]
           px-5
           py-3
           font-semibold

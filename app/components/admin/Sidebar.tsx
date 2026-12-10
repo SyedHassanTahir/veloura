@@ -89,7 +89,7 @@ text-white
 
 <div className="shrink-0 border-b border-[#222] p-8">
 
-<h1 className="text-2xl font-bold text-[#D4AF37]">
+<h1 className="text-2xl font-bold text-[#C8A45D]">
 Royal Zahra
 </h1>
 
@@ -144,7 +144,7 @@ transition
 ${
 active
 ?
-"bg-[#D4AF37] text-black font-semibold"
+"bg-[#C8A45D] text-black font-semibold"
 :
 "text-gray-300 hover:bg-[#1d1d1d] hover:text-white"
 }

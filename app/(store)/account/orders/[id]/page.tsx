@@ -1,6 +1,7 @@
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
+import Image from "next/image";
 import OrderActions from "./OrderActions";
 
 
@@ -266,12 +267,12 @@ export default async function OrderDetailsPage({
 
 
 
-                  <img
-
-                    src={item.image}
-
+                  <Image
+                    src={item.image || "/images/gifts/gift-box-editorial.jpg"}
                     alt={item.productName}
-
+                    width={80}
+                    height={80}
+                    sizes="80px"
                     className="
                     h-20
                     w-20
@@ -296,12 +297,20 @@ export default async function OrderDetailsPage({
 
 
                     <p className="text-sm text-gray-500">
-
                       Qty: {item.quantity}
-
                     </p>
 
-
+                    {item.giftWrapped && (
+                      <div className="mt-2 text-sm text-gray-600">
+                        <p>Gift wrapped</p>
+                        {item.recipientName && (
+                          <p>Recipient: {item.recipientName}</p>
+                        )}
+                        {item.recipientMessage && (
+                          <p>Message: {item.recipientMessage}</p>
+                        )}
+                      </div>
+                    )}
 
                   </div>
 
@@ -344,10 +353,13 @@ export default async function OrderDetailsPage({
             text-right
             "
           >
+            <p className="mb-2 text-sm text-gray-500">
+              Gift wrapping PKR {order.giftWrapTotal.toLocaleString()}
+            </p>
 
             <p className="text-xl font-bold">
 
-              Total PKR {order.total}
+              Total PKR {order.total.toLocaleString()}
 
             </p>
 

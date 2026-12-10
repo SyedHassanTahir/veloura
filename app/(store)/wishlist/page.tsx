@@ -18,11 +18,17 @@ interface Product {
 
   name: string;
 
+  slug: string;
+
   price: number;
+
+  weight: number;
+
+  giftType: string;
 
   category: {
     name: string;
-  };
+  } | null;
 
   images: {
     imageUrl: string;
@@ -126,9 +132,11 @@ export default function WishlistPage() {
 
       price:product.price,
 
+      weight:product.weight,
+
       image:
       product.images?.[0]?.imageUrl ||
-      "/images/no-image.png",
+      "/images/gifts/gift-box-editorial.jpg",
 
       quantity:1,
 
@@ -201,7 +209,7 @@ export default function WishlistPage() {
 
             <Heart
               size={35}
-              className="text-[#D4AF37]"
+              className="text-[#C8A45D]"
             />
 
           </div>
@@ -227,7 +235,7 @@ export default function WishlistPage() {
           text-gray-500
           ">
 
-            You haven't added anything yet.
+            You haven&apos;t added anything yet.
 
           </p>
 
@@ -242,14 +250,14 @@ export default function WishlistPage() {
           mt-8
           inline-flex
           rounded-full
-          bg-[#D4AF37]
+          bg-[#C8A45D]
           px-8
           py-3
           font-semibold
           text-black
           transition
           hover:bg-black
-          hover:!text-[#D4AF37]
+          hover:!text-[#C8A45D]
           "
 
           >
@@ -292,7 +300,7 @@ export default function WishlistPage() {
         text-sm
         uppercase
         tracking-[0.25em]
-        text-[#D4AF37]
+        text-[#C8A45D]
         ">
 
           Saved For You
@@ -367,7 +375,7 @@ export default function WishlistPage() {
 
 
 
-          <Link href={`/shop/${product.id}`}>
+          <Link href={`/shop/${product.slug}`}>
 
 
 
@@ -382,7 +390,7 @@ export default function WishlistPage() {
 
           src={
             product.images?.[0]?.imageUrl ||
-            "/images/no-image.png"
+            "/images/gifts/gift-box-editorial.jpg"
           }
 
           alt={product.name}
@@ -427,7 +435,7 @@ export default function WishlistPage() {
           text-gray-400
           ">
 
-            {product.category.name}
+            {product.giftType || product.category?.name || "Gift"}
 
           </p>
 
@@ -442,7 +450,7 @@ export default function WishlistPage() {
           text-lg
           font-semibold
           text-gray-900
-          hover:text-[#D4AF37]
+          hover:text-[#C8A45D]
           ">
 
             {product.name}
@@ -459,7 +467,7 @@ export default function WishlistPage() {
           mt-3
           text-xl
           font-bold
-          text-[#D4AF37]
+          text-[#C8A45D]
           ">
 
             PKR {product.price.toLocaleString()}
@@ -491,7 +499,7 @@ export default function WishlistPage() {
           font-semibold
           text-white
           transition
-          hover:bg-[#D4AF37]
+          hover:bg-[#C8A45D]
           hover:text-black
           "
 

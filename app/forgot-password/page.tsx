@@ -29,7 +29,7 @@ export default function ForgotPasswordPage() {
         return;
       }
 
-      toast.success("Password reset email sent.");
+      toast.success(data.message);
       setEmail("");
     } catch (error) {
       console.error(error);
@@ -47,7 +47,9 @@ export default function ForgotPasswordPage() {
         </h1>
 
         <p className="mt-3 text-center text-gray-500">
-          Enter your email address and we'll send you a password reset link.
+          Enter the email address you used to create your account and we&apos;ll
+          send a password reset link. If it doesn&apos;t arrive, check your spam
+          folder.
         </p>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-5">

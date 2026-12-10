@@ -1,12 +1,12 @@
 import { FaCheckCircle } from "react-icons/fa";
 
 const promises = [
-  "Premium quality products",
-  "100% authentic collection",
+  "Thoughtfully curated gifts",
+  "Beautiful presentation",
   "Secure payment methods",
-  "Fast nationwide delivery",
-  "Friendly customer support",
-  "Customer satisfaction comes first",
+  "Reliable nationwide delivery",
+  "Helpful customer support",
+  "A personal touch wherever possible",
 ];
 
 export default function Promise() {

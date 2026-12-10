@@ -8,21 +8,20 @@ export default function Newsletter() {
           {/* Small Heading */}
 
           <p className="text-center text-sm font-semibold uppercase tracking-[0.4em] text-gray-500">
-            JOIN THE Royal Zahra CIRCLE
+            JOIN THE ROYAL ZAHRA CIRCLE
           </p>
 
           {/* Main Heading */}
 
           <h2 className="mt-5 text-center text-[2rem] font-bold leading-[1.2] text-gray-900 sm:text-[2.4rem] md:text-5xl">
-            Stay Connected with Royal Zahra
+            Send a little more joy
           </h2>
 
           {/* Description */}
 
           <p className="mt-6 max-w-xl text-left text-base leading-8 text-gray-500 md:mx-auto md:text-center md:text-lg">
-            Be the first to discover exclusive collections,
-            premium launches and members-only offers.
-            Experience luxury before everyone else.
+            Discover new gift ideas, thoughtful occasion edits and special
+            offers.
           </p>
 
           {/* Email */}

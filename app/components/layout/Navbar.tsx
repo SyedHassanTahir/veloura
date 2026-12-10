@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useState } from "react";
 import Logo from "./Logo";
 import NavLinks from "./NavLinks";
 import SearchBar from "./SearchBar";
@@ -10,8 +11,24 @@ import Container from "./Container";
 import WishlistButton from "./WishlistButton";
 
 export default function Navbar() {
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const updateScrollState = () => setIsScrolled(window.scrollY > 24);
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+
+    return () => window.removeEventListener("scroll", updateScrollState);
+  }, []);
+
   return (
-    <header className="fixed top-0 left-0 right-0 z-50 border-b border-gray-200 bg-white shadow-sm">
+    <header
+      className={`fixed left-0 right-0 top-0 z-50 border-b backdrop-blur-md transition-[background-color,border-color,box-shadow] duration-300 ${
+        isScrolled
+          ? "border-[#e7e1d5] bg-white/95 shadow-sm"
+          : "border-white/50 bg-[#FAF7F2]/80 shadow-none"
+      }`}
+    >
       <Container>
         <div className="flex h-16 items-center justify-between">
 
@@ -32,7 +49,7 @@ export default function Navbar() {
           </div>
 
           {/* ================= DESKTOP SEARCH ================= */}
-          <div className="hidden flex-1 justify-center px-8 lg:flex">
+          <div className="hidden flex-1 justify-center px-4 xl:flex">
             <SearchBar />
           </div>
 

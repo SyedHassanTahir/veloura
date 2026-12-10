@@ -35,6 +35,7 @@ enum PaymentMethod {
   JAZZCASH
   EASYPAISA
   ASKARI_BANK
+  COD
 }
 
 enum PaymentStatus {
@@ -139,6 +140,18 @@ model Product {
 
   price Float
 
+  weight Float @default(1)
+
+  giftType String?
+
+  occasion String?
+
+  giftWrapAvailable Boolean @default(false)
+
+  giftWrapPrice Float @default(0)
+
+  giftPackaging String?
+
   comparePrice Float?
 
   stock Int @default(0)
@@ -146,6 +159,10 @@ model Product {
   sku String? @unique
 
   featured Boolean @default(false)
+
+  isTrending Boolean @default(false)
+
+  isBestSeller Boolean @default(false)
 
   isActive Boolean @default(true)
 
@@ -165,7 +182,11 @@ model Product {
 
   @@index([categoryId])
   @@index([featured])
+  @@index([isTrending])
+  @@index([isBestSeller])
   @@index([isActive])
+  @@index([giftType])
+  @@index([occasion])
 }
 
 //////////////////////////////////////////////////
@@ -209,6 +230,14 @@ model Order {
   subtotal Float
 
   shipping Float @default(0)
+
+  shippingCost Float @default(0)
+
+  shippingMethod String @default("CITY_WEIGHT_BASED")
+
+  weight Float @default(0)
+
+  giftWrapTotal Float @default(0)
 
   total Float
 
@@ -254,6 +283,14 @@ model OrderItem {
   price Float
 
   quantity Int
+
+  giftWrapped Boolean @default(false)
+
+  giftWrapFee Float @default(0)
+
+  recipientName String?
+
+  recipientMessage String?
 
   createdAt DateTime @default(now())
 }

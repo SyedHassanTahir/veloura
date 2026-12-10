@@ -143,6 +143,13 @@ className="flex justify-between border-b py-3"
 {item.quantity} x Rs {item.price}
 </span>
 
+{item.giftWrapped && (
+  <div className="mt-1 text-xs text-gray-600">
+    <p>Gift wrapped (+ PKR {item.giftWrapFee.toLocaleString()} each)</p>
+    {item.recipientName && <p>Recipient: {item.recipientName}</p>}
+    {item.recipientMessage && <p>Message: {item.recipientMessage}</p>}
+  </div>
+)}
 
 </div>
 
@@ -157,8 +164,38 @@ className="flex justify-between border-b py-3"
 
 
 
+{/* Shipping and totals */}
 
+<div className="rounded-2xl border bg-white p-6">
 
+<h2 className="mb-4 text-xl font-semibold">
+Order Summary
+</h2>
+
+<div className="space-y-2 text-sm text-gray-700">
+  <div className="flex justify-between gap-4">
+    <span>Subtotal</span>
+    <span>PKR {order.subtotal.toLocaleString()}</span>
+  </div>
+  <div className="flex justify-between gap-4">
+    <span>Shipping ({order.shippingMethod})</span>
+    <span>PKR {order.shippingCost.toLocaleString()}</span>
+  </div>
+  <div className="flex justify-between gap-4">
+    <span>Gift wrapping</span>
+    <span>PKR {order.giftWrapTotal.toLocaleString()}</span>
+  </div>
+  <div className="flex justify-between gap-4">
+    <span>Total weight</span>
+    <span>{order.weight.toLocaleString()} kg</span>
+  </div>
+  <div className="flex justify-between gap-4 border-t pt-3 text-base font-semibold text-black">
+    <span>Total</span>
+    <span>PKR {order.total.toLocaleString()}</span>
+  </div>
+</div>
+
+</div>
 
 
 
@@ -226,7 +263,7 @@ target="_blank"
 className="
 inline-block
 rounded-lg
-bg-[#D4AF37]
+bg-[#C8A45D]
 px-5
 py-2
 font-semibold

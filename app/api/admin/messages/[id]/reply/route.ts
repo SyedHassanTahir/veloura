@@ -118,7 +118,7 @@ export async function PATCH(
 
 
         <h2 style="
-        color:#D4AF37;
+        color:#C8A45D;
         ">
         Royal Zahra
         </h2>

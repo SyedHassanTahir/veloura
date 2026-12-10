@@ -1,41 +1,39 @@
 "use client";
 
-import { useState } from "react";
+interface QuantitySelectorProps {
+  quantity: number;
+  max: number;
+  onChange: (quantity: number) => void;
+}
 
-export default function QuantitySelector() {
-  const [quantity, setQuantity] = useState(1);
-
-  const increase = () => {
-    setQuantity((prev) => prev + 1);
-  };
-
-  const decrease = () => {
-    if (quantity > 1) {
-      setQuantity((prev) => prev - 1);
-    }
-  };
-
+export default function QuantitySelector({
+  quantity,
+  max,
+  onChange,
+}: QuantitySelectorProps) {
   return (
-    <div className="flex w-fit items-center rounded-full border">
-
+    <div className="flex w-fit items-center rounded-full border border-[#ded5c4]">
       <button
-        onClick={decrease}
-        className="px-5 py-3 text-xl hover:text-[#C8A45D]"
+        type="button"
+        aria-label="Decrease quantity"
+        disabled={quantity <= 1}
+        onClick={() => onChange(Math.max(1, quantity - 1))}
+        className="px-4 py-3 text-xl transition hover:text-[#9b7c2d] disabled:cursor-not-allowed disabled:opacity-40 sm:px-5"
       >
         −
       </button>
-
-      <span className="px-8 font-medium">
+      <span aria-live="polite" className="min-w-10 px-4 text-center font-medium">
         {quantity}
       </span>
-
       <button
-        onClick={increase}
-        className="px-5 py-3 text-xl hover:text-[#C8A45D]"
+        type="button"
+        aria-label="Increase quantity"
+        disabled={quantity >= max}
+        onClick={() => onChange(Math.min(max, quantity + 1))}
+        className="px-4 py-3 text-xl transition hover:text-[#9b7c2d] disabled:cursor-not-allowed disabled:opacity-40 sm:px-5"
       >
         +
       </button>
-
     </div>
   );
 }

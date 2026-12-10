@@ -48,10 +48,10 @@ export default function OurStory() {
           text-gray-600
           "
         >
-          Royal Zahra was created with a passion for bringing elegance,
-          beauty, and luxury into everyday life. Our mission is to offer
-          carefully selected fragrances, fashion essentials, accessories,
-          and beauty products that represent timeless style.
+          Royal Zahra was created around a simple belief: the most meaningful
+          gifts are chosen with care. We bring together gift boxes, hampers and
+          thoughtful keepsakes to help make life’s important moments feel even
+          more personal.
         </p>
 
 
@@ -62,10 +62,9 @@ export default function OurStory() {
           text-gray-600
           "
         >
-          We believe luxury is not only about appearance, but also about
-          quality, trust, and the experience behind every purchase. Each
-          collection is thoughtfully curated to help our customers express
-          confidence and individuality.
+          We believe a memorable gift is about more than what is inside. It is
+          the anticipation, the beautiful presentation and the feeling of
+          knowing someone thought of you.
         </p>
 
 
@@ -95,8 +94,8 @@ export default function OurStory() {
       >
 
         <Image
-          src="/images/about/story.jpg"
-          alt="Royal Zahra luxury collection"
+          src="/images/gifts/gift-box-editorial.jpg"
+          alt="Black gift boxes tied with satin ribbon"
           fill
           sizes="(max-width: 1024px) 100vw, 50vw"
           className="

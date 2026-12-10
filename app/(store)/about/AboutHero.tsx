@@ -43,7 +43,7 @@ export default function AboutHero() {
         >
           Luxury, Elegance &
           <br />
-          Timeless Beauty
+          Thoughtful Gifting
         </h1>
 
         <p
@@ -56,11 +56,9 @@ export default function AboutHero() {
           text-gray-300
           "
         >
-          Royal Zahra is your destination for premium perfumes,
-          authentic Arabic attars, elegant jewelry, women's bags,
-          makeup and beauty essentials. Every product is carefully
-          selected to bring luxury, confidence and sophistication
-          into your everyday life.
+          Royal Zahra is a premium gift marketplace for beautiful gift boxes,
+          curated hampers and customized surprises. Every detail is chosen to
+          help you celebrate the people and moments that matter.
         </p>
 
       </div>

@@ -11,6 +11,9 @@ const products = await prisma.product.findMany({
 
 where:{
 isActive:true,
+giftType: {
+  not: null,
+},
 },
 
 

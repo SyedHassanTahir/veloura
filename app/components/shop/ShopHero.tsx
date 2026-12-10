@@ -1,398 +1,60 @@
-"use client";
-
 import Image from "next/image";
 import Link from "next/link";
 
 export default function ShopHero() {
   return (
-    <section
-      className="
-      relative
-      overflow-hidden
-      min-h-[calc(100vh-80px)]
-      md:h-[620px]
-      bg-[#120d09]
-      "
-    >
+    <section className="relative isolate min-h-[430px] overflow-hidden bg-[#eee7da]">
+      <div className="absolute inset-0">
+        <Image
+          src="/images/gifts/gift-box-editorial.jpg"
+          alt=""
+          fill
+          loading="eager"
+          sizes="100vw"
+          className="object-cover object-[25%_center]"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#FAF7F2] via-[#FAF7F2]/80 to-[#FAF7F2]/10 md:bg-gradient-to-l md:from-[#FAF7F2] md:via-[#FAF7F2]/90 md:to-transparent" />
+      </div>
 
-      {/* Desktop Background */}
-      <Image
-        src="/images/banner/luxury-banner.jpg"
-        alt="Royal Zahra Luxury Collection"
-        fill
-        priority
-        sizes="100vw"
-        className="
-        hidden
-        object-cover
-        object-center
-        md:block
-        "
-      />
-
-
-      {/* Mobile Background */}
-      <Image
-        src="/images/banner/luxury-banner-mobile.jpg"
-        alt="Royal Zahra Luxury Collection"
-        fill
-        priority
-        sizes="100vw"
-        className="
-        block
-        object-cover
-        object-center
-        md:hidden
-        "
-      />
-
-
-
-      {/* Overlay */}
-      <div
-        className="
-        absolute
-        inset-0
-        bg-gradient-to-r
-        from-black/35
-        via-black/15
-        to-transparent
-        "
-      />
-
-      <div
-        className="
-        absolute
-        inset-0
-        bg-gradient-to-t
-        from-black/40
-        via-transparent
-        to-transparent
-        "
-      />
-
-
-
-      {/* Content */}
-
-      <div
-  className="
-  relative
-  z-10
-  flex
-  min-h-[calc(100vh-80px)]
-  items-start
-  pt-[140px]
-  md:h-full
-  md:items-center
-  md:pt-20
-  "
->
-
-        <div
-          className="
-          mx-auto
-          w-full
-          max-w-7xl
-          px-6
-          lg:px-8
-          "
-        >
-
-          <div className="max-w-3xl md:-translate-y-6 lg:-translate-y-6">
-
-
-            {/* Badge */}
-<span
-  className="
-  inline-flex
-  rounded-full
-  border
-  border-[#D4AF37]
-  bg-[#D4AF37]/25
-  px-5
-  py-2
-  text-[10px]
-  font-semibold
-  uppercase
-  tracking-[0.4em]
-  text-[#F5C85B]
-  backdrop-blur-md
-  shadow-lg
-  shadow-black/20
-  "
->
-  Luxury Collection
-</span>
-
-
-
-            {/* Heading */}
-
-            <h1
-              className="
-              mt-5
-              text-4xl
-              font-bold
-              leading-tight
-              text-white
-              drop-shadow-lg
-              sm:text-3xl
-              md:text-4xl
-              lg:text-5xl
-              "
-            >
-              Discover The
-              <br />
-              Finest Luxury
-            </h1>
-
-
-<div
-  className="
-  mt-5
-  h-1
-  w-24
-  rounded-full
-  bg-[#D4AF37]
-  shadow-lg
-  shadow-black/40
-  "
-/>
-
-
-
-            <p
-  className="
-  mt-5
-  max-w-xl
-  text-sm
-  leading-7
-  text-white
-  drop-shadow-[0_2px_6px_rgba(0,0,0,0.8)]
-  md:text-base
-  "
->
-  Experience Royal Zahra's exclusive collection of premium
-  perfumes, Arabic attars, elegant jewelry, luxury handbags,
-  makeup essentials and body sprays crafted for timeless beauty.
-</p>
-
-
-
-            {/* Buttons */}
-
-            <div
-              className="
-              mt-8
-              flex
-              flex-wrap
-              gap-4
-              "
-            >
-
-              <Link
-                href="/shop"
-                className="
-                rounded-full
-                bg-[#D4AF37]
-                px-8
-                py-3.5
-                text-sm
-                font-semibold
-                text-black
-                shadow-lg
-                transition
-                hover:bg-[#f0c75e]
-                "
-              >
-                Shop Now
-              </Link>
-
-
-
-              <Link
-                href="/collections"
-                className="
-                rounded-full
-                border
-                border-white/70
-                bg-black/20
-                px-8
-                py-3.5
-                text-sm
-                font-semibold
-                !text-white
-                backdrop-blur-md
-                transition
-                hover:bg-white
-                hover:!text-black
-                "
-              >
-                Explore Collections
-              </Link>
-
-            </div>
-
-
-
-            {/* Features */}
-
-           <div
-  className="
-  mt-10
-  grid
-  max-w-md
-  grid-cols-3
-  gap-6
-  rounded-2xl
-  bg-black/20
-  p-4
-  backdrop-blur-[2px]
-  md:bg-transparent
-  md:p-0
-  "
->
-
-  <div>
-    <p
-      className="
-      text-2xl
-      font-bold
-      text-[#D4AF37]
-      drop-shadow-lg
-      "
-    >
-      100+
-    </p>
-
-    <p
-      className="
-      text-xs
-      text-white
-      drop-shadow-md
-      "
-    >
-      Products
-    </p>
-  </div>
-
-
-
-  <div>
-    <p
-      className="
-      text-2xl
-      font-bold
-      text-[#D4AF37]
-      drop-shadow-lg
-      "
-    >
-      100%
-    </p>
-
-    <p
-      className="
-      text-xs
-      text-white
-      drop-shadow-md
-      "
-    >
-      Original
-    </p>
-  </div>
-
-
-
-  <div>
-    <p
-      className="
-      text-2xl
-      font-bold
-      text-[#D4AF37]
-      drop-shadow-lg
-      "
-    >
-      24/7
-    </p>
-
-    <p
-      className="
-      text-xs
-      text-white
-      drop-shadow-md
-      "
-    >
-      Support
-    </p>
-  </div>
-
-</div>
-
+      <div className="relative mx-auto flex min-h-[430px] max-w-7xl items-end px-5 pt-16 pb-8 sm:px-8 sm:pt-0 sm:pb-12 md:items-center md:justify-end md:px-12 md:py-12">
+        <div className="relative z-10 max-w-2xl">
+          <p className="hidden text-xs font-semibold uppercase tracking-[0.3em] text-[#806a39] sm:block">
+            The Royal Zahra gift edit
+          </p>
+          <h1 className="mt-4 max-w-xl font-serif text-4xl font-medium leading-tight text-[#171714] sm:text-5xl">
+            Find a gift that says it beautifully.
+          </h1>
+          <p className="mt-4 max-w-lg text-sm leading-6 text-[#625d53] sm:mt-5 sm:text-base sm:leading-7">
+            Browse keepsakes, gift boxes and thoughtfully assembled hampers for
+            all of life’s special moments.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2 text-[11px] font-medium text-[#5e5647] sm:mt-7 sm:gap-3 sm:text-xs">
+            <span className="rounded-full border border-[#d6c9ad] bg-white/70 px-4 py-2">
+              Personal touches
+            </span>
+            <span className="rounded-full border border-[#d6c9ad] bg-white/70 px-4 py-2">
+              Beautiful packaging
+            </span>
+            <span className="rounded-full border border-[#d6c9ad] bg-white/70 px-4 py-2">
+              Nationwide delivery
+            </span>
           </div>
-
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              href="/categories"
+              className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#171714] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#C8A45D] hover:text-[#171714] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8f742a]"
+            >
+              Browse by Occasion
+            </Link>
+            <Link
+              href="/shop?giftType=Customized%20Gifts"
+              className="inline-flex min-h-11 items-center justify-center rounded-full border border-[#292722]/25 bg-white/60 px-6 py-3 text-sm font-semibold text-[#292722] transition hover:border-[#C8A45D] hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#8f742a] md:bg-transparent"
+            >
+              Create a Gift
+            </Link>
+          </div>
         </div>
-
       </div>
-
-
-
-      {/* Scroll Indicator */}
-
-     <div
-  className="
-  absolute
-  bottom-8
-  left-1/2
-  z-20
-  -translate-x-1/2
-  flex
-  flex-col
-  items-center
-  "
->
-
-        <span
-          className="
-          text-[10px]
-          uppercase
-          tracking-[0.4em]
-          text-white/70
-          "
-        >
-          Scroll
-        </span>
-
-
-        <div
-          className="
-          mt-3
-          flex
-          h-10
-          w-6
-          justify-center
-          rounded-full
-          border
-          border-white/50
-          "
-        >
-
-          <div
-            className="
-            mt-2
-            h-2.5
-            w-1
-            animate-bounce
-            rounded-full
-            bg-[#D4AF37]
-            "
-          />
-
-        </div>
-
-      </div>
-
-
     </section>
   );
 }

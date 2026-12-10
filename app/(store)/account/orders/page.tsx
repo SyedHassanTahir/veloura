@@ -2,6 +2,7 @@ import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 
 function getOrderStatusColor(status: string) {
   switch (status) {
@@ -224,9 +225,12 @@ export default async function MyOrdersPage() {
                     className="flex items-center gap-5 rounded-2xl border border-gray-100 p-4"
                   >
 
-                    <img
-                      src={item.image || "/placeholder-product.png"}
+                    <Image
+                      src={item.image || "/images/gifts/gift-box-editorial.jpg"}
                       alt={item.productName}
+                      width={96}
+                      height={96}
+                      sizes="96px"
                       className="h-24 w-24 rounded-xl border object-cover"
                     />
 
@@ -278,9 +282,12 @@ export default async function MyOrdersPage() {
                       Payment Screenshot
                     </p>
 
-                    <img
+                    <Image
                       src={order.paymentProof}
                       alt="Payment Proof"
+                      width={160}
+                      height={160}
+                      sizes="160px"
                       className="
       mt-3
       h-40

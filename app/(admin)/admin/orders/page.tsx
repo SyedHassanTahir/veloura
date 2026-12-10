@@ -41,10 +41,10 @@ export default async function AdminOrdersPage() {
 
 
 
-            <div className="overflow-hidden rounded-2xl border bg-white">
+            <div className="overflow-x-auto rounded-2xl border bg-white">
 
 
-                <table className="w-full">
+                <table className="w-full min-w-[760px]">
 
 
                     <thead className="bg-gray-100">
@@ -57,6 +57,14 @@ export default async function AdminOrdersPage() {
 
                             <th className="px-6 py-4 text-left">
                                 Total
+                            </th>
+
+                            <th className="px-6 py-4 text-left">
+                                Shipping
+                            </th>
+
+                            <th className="px-6 py-4 text-left">
+                                Payment
                             </th>
 
                             <th className="px-6 py-4 text-left">
@@ -83,7 +91,7 @@ export default async function AdminOrdersPage() {
                             <tr>
 
                                 <td
-                                colSpan={4}
+                                colSpan={6}
                                 className="py-20 text-center text-gray-500"
                                 >
 
@@ -127,6 +135,15 @@ export default async function AdminOrdersPage() {
 
                                         Rs {order.total}
 
+                                    </td>
+
+                                    <td className="px-6 py-4">
+                                        <p>Rs {order.shippingCost}</p>
+                                        <p className="text-xs text-gray-500">{order.shippingMethod}</p>
+                                    </td>
+
+                                    <td className="px-6 py-4">
+                                        {order.paymentMethod ?? "—"}
                                     </td>
 
 

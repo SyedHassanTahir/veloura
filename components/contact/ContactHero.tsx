@@ -28,13 +28,12 @@ export default function ContactHero() {
       </span>
 
       <h1 className="mt-8 text-5xl font-bold">
-        We'd Love To Hear From You
+        We&apos;d Love To Hear From You
       </h1>
 
       <p className="mx-auto mt-6 max-w-3xl text-lg text-gray-300">
-        Whether you have a question about your order, need help
-        choosing a product, or simply want to get in touch,
-        our team is always ready to assist you.
+        Need a hand choosing a gift, have a question about delivery, or want to
+        create something personal? Our team is ready to help.
       </p>
     </section>
   );
